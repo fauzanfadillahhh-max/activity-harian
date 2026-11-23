@@ -508,6 +508,31 @@ header p { opacity: 0.9; }
   border-color: #ffc9c9 !important;
 }
 .template-help { color: #777; font-size: .78rem; margin-top: 8px; }
+.template-schedule {
+  margin-top: 14px;
+  padding: 13px;
+  background: #f8f9ff;
+  border: 1px solid #e3e7ff;
+  border-radius: 10px;
+}
+.template-schedule-title { font-size: .88rem; font-weight: 700; color: #343a40; margin-bottom: 10px; }
+.weekday-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.weekday-options label {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 10px; background: white; border: 1px solid #dbe0f5;
+  border-radius: 8px; font-size: .82rem; cursor: pointer;
+}
+.weekday-options input { accent-color: #667eea; }
+.template-schedule-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+.template-schedule-actions button {
+  padding: 8px 11px; border: 1px solid #ddd; border-radius: 8px;
+  background: white; cursor: pointer; font-size: .82rem; font-weight: 700;
+}
+.btn-schedule { color: #1864ab; border-color: #a5d8ff !important; background: #e7f5ff !important; }
+.btn-schedule-all { color: #2b8a3e; border-color: #b2f2bb !important; background: #ebfbee !important; }
+.btn-schedule-cancel { color: #c92a2a; border-color: #ffc9c9 !important; background: #fff5f5 !important; }
+.template-assignment-status { color: #555; font-size: .8rem; margin-top: 9px; }
+.template-schedule-actions button:disabled { opacity: .5; cursor: not-allowed; }
 @media (max-width: 600px) {
   .template-controls { grid-template-columns: 1fr 1fr; }
   .template-controls select { grid-column: 1 / -1; }
@@ -631,7 +656,26 @@ header p { opacity: 0.9; }
       <button type="button" class="btn-template-use" id="btnTambahTemplate">＋ Tambah Sekarang</button>
       <button type="button" class="btn-template-delete" id="btnHapusTemplate">Hapus Template</button>
     </div>
-    <p class="template-help">Simpan aktivitas rutin sekali saja, lalu pilih template dan tekan “Tambah Sekarang”. Template tersimpan di browser ini.</p>
+
+    <div class="template-schedule">
+      <div class="template-schedule-title">📅 Tetapkan jadwal rutin untuk template terpilih</div>
+      <div class="weekday-options" id="weekdayOptions">
+        <label><input type="checkbox" value="1"> Senin</label>
+        <label><input type="checkbox" value="2"> Selasa</label>
+        <label><input type="checkbox" value="3"> Rabu</label>
+        <label><input type="checkbox" value="4"> Kamis</label>
+        <label><input type="checkbox" value="5"> Jumat</label>
+        <label><input type="checkbox" value="6"> Sabtu</label>
+        <label><input type="checkbox" value="0"> Minggu</label>
+      </div>
+      <div class="template-schedule-actions">
+        <button type="button" class="btn-schedule" id="btnTetapkanHari">Tetapkan Hari Terpilih</button>
+        <button type="button" class="btn-schedule btn-schedule-all" id="btnTetapkanSetiapHari">Tetapkan Setiap Hari</button>
+        <button type="button" class="btn-schedule btn-schedule-cancel" id="btnBatalkanPenetapan">Batalkan Penetapan</button>
+      </div>
+      <p class="template-assignment-status" id="templateAssignmentStatus">Pilih template untuk melihat atau mengatur jadwal rutinnya.</p>
+    </div>
+    <p class="template-help">Template dapat dijadwalkan pada hari tertentu atau setiap hari. Aktivitas akan dibuat otomatis saat halaman dibuka pada tanggal yang sesuai. Membatalkan penetapan hanya menghentikan pembuatan aktivitas berikutnya; aktivitas yang sudah tercatat tidak dihapus.</p>
   </div>
 
   <!-- BOARD -->
@@ -735,6 +779,11 @@ const pilihTemplate = document.getElementById('pilihTemplate');
 const btnSimpanTemplate = document.getElementById('btnSimpanTemplate');
 const btnTambahTemplate = document.getElementById('btnTambahTemplate');
 const btnHapusTemplate = document.getElementById('btnHapusTemplate');
+const weekdayOptions = document.getElementById('weekdayOptions');
+const templateAssignmentStatus = document.getElementById('templateAssignmentStatus');
+const btnTetapkanHari = document.getElementById('btnTetapkanHari');
+const btnTetapkanSetiapHari = document.getElementById('btnTetapkanSetiapHari');
+const btnBatalkanPenetapan = document.getElementById('btnBatalkanPenetapan');
 const announcementList = document.getElementById('announcementList');
 const announcementCount = document.getElementById('announcementCount');
 
@@ -744,7 +793,12 @@ let activityTemplates = loadTemplates();
 function loadTemplates() {
   try {
     const saved = JSON.parse(localStorage.getItem(TEMPLATE_STORAGE_KEY) || '[]');
-    return Array.isArray(saved) ? saved.filter(t => t && t.id && t.nama) : [];
+    return Array.isArray(saved)
+      ? saved.filter(t => t && t.id && t.nama).map(t => ({
+          ...t,
+          hariPenetapan: Array.isArray(t.hariPenetapan) ? t.hariPenetapan : []
+        }))
+      : [];
   } catch (error) {
     console.warn('Template tersimpan tidak dapat dibaca:', error);
     return [];
@@ -777,6 +831,113 @@ function renderTemplates() {
   const hasTemplates = activityTemplates.length > 0;
   btnTambahTemplate.disabled = !hasTemplates;
   btnHapusTemplate.disabled = !hasTemplates;
+  renderTemplateAssignment();
+}
+
+const NAMA_HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+function templateTerpilih() {
+  return activityTemplates.find(t => t.id === pilihTemplate.value);
+}
+
+function renderTemplateAssignment() {
+  const template = templateTerpilih();
+  const assignedDays = template ? template.hariPenetapan : [];
+  weekdayOptions.querySelectorAll('input[type="checkbox"]').forEach(input => {
+    input.checked = assignedDays.includes(Number(input.value));
+  });
+  const hasTemplate = Boolean(template);
+  btnTetapkanHari.disabled = !hasTemplate;
+  btnTetapkanSetiapHari.disabled = !hasTemplate;
+  btnBatalkanPenetapan.disabled = !hasTemplate || assignedDays.length === 0;
+
+  if (!template) {
+    templateAssignmentStatus.textContent = 'Pilih template untuk melihat atau mengatur jadwal rutinnya.';
+  } else if (assignedDays.length === 0) {
+    templateAssignmentStatus.textContent = 'Belum ada penetapan jadwal untuk template ini.';
+  } else if (assignedDays.length === 7) {
+    templateAssignmentStatus.textContent = '🟢 Aktif: ditetapkan setiap hari.';
+  } else {
+    const labels = [...assignedDays].sort((a, b) => {
+      const order = [1, 2, 3, 4, 5, 6, 0];
+      return order.indexOf(a) - order.indexOf(b);
+    }).map(day => NAMA_HARI[day]);
+    templateAssignmentStatus.textContent = '🟢 Aktif setiap: ' + labels.join(', ') + '.';
+  }
+}
+
+function tetapkanHariTerpilih(days) {
+  const template = templateTerpilih();
+  if (!template) {
+    alert('Pilih template terlebih dahulu.');
+    pilihTemplate.focus();
+    return;
+  }
+  if (!Array.isArray(days) || days.length === 0) {
+    alert('Pilih minimal satu hari terlebih dahulu.');
+    return;
+  }
+  template.hariPenetapan = [...new Set(days.map(Number))].filter(day => day >= 0 && day <= 6);
+  if (saveTemplates()) {
+    buatAktivitasRutinUntukHariIni();
+    alert('Jadwal rutin berhasil ditetapkan. Aktivitas akan dibuat otomatis pada hari yang dipilih.');
+  }
+}
+
+function batalkanPenetapan() {
+  const template = templateTerpilih();
+  if (!template) {
+    alert('Pilih template terlebih dahulu.');
+    return;
+  }
+  if (!template.hariPenetapan || template.hariPenetapan.length === 0) {
+    alert('Template ini belum memiliki penetapan jadwal.');
+    return;
+  }
+  if (!confirm(
+    `Batalkan penetapan jadwal untuk “${template.nama}”? Aktivitas yang sudah tercatat tidak akan dihapus.`
+  )) return;
+
+  template.hariPenetapan = [];
+  saveTemplates();
+  alert('Penetapan jadwal dibatalkan. Template tetap tersimpan dan bisa ditetapkan kembali kapan saja.');
+}
+
+/*
+  Membuat maksimal satu aktivitas per template per tanggal.
+  ID deterministik mencegah duplikasi meskipun halaman dimuat ulang.
+*/
+async function buatAktivitasRutinUntukHariIni() {
+  if (!firebaseReady) return;
+  const hari = new Date().getDay();
+  const tanggal = todayStr();
+  const templatesHariIni = activityTemplates.filter(template =>
+    Array.isArray(template.hariPenetapan) && template.hariPenetapan.includes(hari)
+  );
+
+  for (const template of templatesHariIni) {
+    const generatedId = `routine_${template.id}_${tanggal}`;
+    const alreadyExists = activities.some(item => item.id === generatedId);
+    if (alreadyExists) continue;
+
+    const newActivity = {
+      nama: template.nama,
+      kategori: template.kategori,
+      tanggal,
+      jam: template.jam || '-',
+      keterangan: template.keterangan || '',
+      status: 'belum',
+      createdAt: Date.now(),
+      sumberTemplateId: template.id,
+      aktivitasRutin: true
+    };
+
+    try {
+      await set(ref(db, 'activities/' + generatedId), newActivity);
+    } catch (error) {
+      console.error('Gagal membuat aktivitas rutin:', error);
+    }
+  }
 }
 
 function labelKategori(kategori) {
@@ -822,7 +983,8 @@ function simpanTemplate() {
     nama,
     kategori,
     jam,
-    keterangan
+    keterangan,
+    hariPenetapan: []
   });
 
   if (saveTemplates()) {
@@ -1260,6 +1422,16 @@ btnTambah.addEventListener('click', tambahItem);
 btnSimpanTemplate.addEventListener('click', simpanTemplate);
 btnTambahTemplate.addEventListener('click', tambahDariTemplate);
 btnHapusTemplate.addEventListener('click', hapusTemplateTerpilih);
+pilihTemplate.addEventListener('change', renderTemplateAssignment);
+btnTetapkanHari.addEventListener('click', function () {
+  const selectedDays = [...weekdayOptions.querySelectorAll('input:checked')]
+    .map(input => Number(input.value));
+  tetapkanHariTerpilih(selectedDays);
+});
+btnTetapkanSetiapHari.addEventListener('click', function () {
+  tetapkanHariTerpilih([0, 1, 2, 3, 4, 5, 6]);
+});
+btnBatalkanPenetapan.addEventListener('click', batalkanPenetapan);
 
 namaInput.addEventListener('keydown', function (e) {
   if (e.key === 'Enter') {
@@ -1304,6 +1476,7 @@ onValue(activitiesRef, function (snapshot) {
   firebaseReady = true;
   setConnectionStatus('online', '🟢 Tersambung ke Cloud');
   render();
+  buatAktivitasRutinUntukHariIni();
 
 }, function (error) {
   console.error('Firebase error:', error);
