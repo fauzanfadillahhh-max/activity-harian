@@ -539,6 +539,80 @@ header p { opacity: 0.9; }
   .template-controls button { width: 100%; }
 }
 
+
+/* NOTES & LOCK-IN TIMER */
+.notes-timer-panel {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 18px;
+}
+.feature-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+.feature-card h2 { color: #343a40; font-size: 1.15rem; margin-bottom: 6px; }
+.feature-subtitle { color: #777; font-size: .84rem; margin-bottom: 15px; }
+.note-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 14px; }
+.note-form input {
+  min-width: 0; padding: 10px; border: 2px solid #e0e0e0;
+  border-radius: 8px; font-size: .9rem;
+}
+.note-form input:focus { outline: none; border-color: #667eea; }
+.note-form button, .note-actions button, .timer-actions button, .timer-settings button {
+  border: 0; border-radius: 8px; padding: 9px 13px; cursor: pointer; font-weight: 700;
+}
+.note-form button { color: white; background: linear-gradient(135deg,#667eea,#764ba2); }
+.note-item {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 10px; background: #f8f9ff; border-left: 4px solid #667eea;
+  border-radius: 9px; padding: 11px; margin-bottom: 8px;
+}
+.note-content { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; color: #343a40; font-size: .9rem; }
+.note-actions { display: flex; gap: 5px; flex-shrink: 0; }
+.note-actions button { padding: 6px 8px; font-size: .78rem; }
+.note-edit { background: #e7f5ff; color: #1864ab; }
+.note-remove { background: #fff0f0; color: #c92a2a; }
+.timer-display {
+  text-align: center; font-size: clamp(2.5rem, 7vw, 4rem); font-weight: 800;
+  letter-spacing: 2px; color: #5b4b9a; padding: 12px 0;
+  font-variant-numeric: tabular-nums;
+}
+ .timer-status { text-align: center; color: #666; font-size: .85rem; min-height: 20px; }
+.timer-completion {
+  display: flex; justify-content: center; align-items: center; gap: 8px;
+  margin: 4px 0 8px; color: #555; font-size: .85rem; font-weight: 600;
+}
+.timer-completion input {
+  width: 17px; height: 17px; accent-color: #2f9e44; cursor: not-allowed;
+}
+.timer-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+.timer-start { background: #51cf66; color: #fff; }
+.timer-pause { background: #fff3bf; color: #8a6500; }
+.timer-reset { background: #f1f3f5; color: #495057; }
+.timer-settings { border-top: 1px solid #eee; padding-top: 14px; }
+.timer-settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.timer-settings label { display: block; font-size: .8rem; font-weight: 700; color: #555; margin-bottom: 5px; }
+.timer-settings input[type="number"] {
+  width: 100%; padding: 9px; border: 1px solid #ddd; border-radius: 8px;
+}
+.timer-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.timer-presets button { background: #f1f3ff; color: #5b4b9a; padding: 6px 10px; font-size: .78rem; }
+.timer-days { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.timer-days label {
+  display: inline-flex; gap: 5px; align-items: center; background: #f8f9ff;
+  border: 1px solid #e3e7ff; padding: 6px 8px; border-radius: 7px; font-size: .78rem;
+}
+.timer-save { margin-top: 12px; background: #e7f5ff; color: #1864ab; }
+@media (max-width: 800px) { .notes-timer-panel { grid-template-columns: 1fr; } }
+@media (max-width: 500px) {
+  .note-form { grid-template-columns: 1fr; }
+  .note-form button { width: 100%; }
+  .timer-settings-grid { grid-template-columns: 1fr; }
+}
+
 /* RESPONSIVE */
 @media (max-width: 1200px) {
   .board { grid-template-columns: repeat(2, 1fr); }
@@ -712,6 +786,66 @@ header p { opacity: 0.9; }
       <div id="list-main"></div>
     </div>
   </div>
+
+
+  <!-- CATATAN PRIBADI DAN LOCK-IN TIMER -->
+  <section class="notes-timer-panel">
+    <div class="feature-card" id="notesPanel">
+      <h2>📝 Notes & Pengingat</h2>
+      <p class="feature-subtitle">Catatan terpisah untuk pesan penting agar tidak terlupa.</p>
+      <form class="note-form" id="noteForm">
+        <input id="noteInput" type="text" maxlength="500" placeholder="Tulis pengingat atau pesan..." autocomplete="off" required>
+        <button type="submit" id="noteSubmit">＋ Tambah Note</button>
+      </form>
+      <div id="notesList"><div class="empty">Belum ada note.</div></div>
+    </div>
+
+    <div class="feature-card" id="lockinPanel">
+      <h2>⏱️ Lock In — Timer Belajar</h2>
+      <p class="feature-subtitle">Atur durasi fokus dan hari aktif belajar.</p>
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div class="timer-status" id="timerStatus">Siap untuk mulai fokus.</div>
+      <label class="timer-completion">
+        <input type="checkbox" id="timerCompleted" disabled>
+        <span id="timerCompletedLabel">Sesi belum selesai</span>
+      </label>
+      <div class="timer-actions">
+        <button type="button" class="timer-start" id="timerStart">▶ Mulai</button>
+        <button type="button" class="timer-pause" id="timerPause">Ⅱ Jeda</button>
+        <button type="button" class="timer-reset" id="timerReset">↺ Reset</button>
+      </div>
+      <div class="timer-settings">
+        <div class="timer-settings-grid">
+          <div>
+            <label for="timerMinutes">Durasi fokus (menit)</label>
+            <input type="number" id="timerMinutes" min="1" max="600" value="25">
+            <div class="timer-presets">
+              <button type="button" data-minutes="10">10 menit</button>
+              <button type="button" data-minutes="25">25 menit</button>
+              <button type="button" data-minutes="30">30 menit</button>
+              <button type="button" data-minutes="45">45 menit</button>
+              <button type="button" data-minutes="60">60 menit</button>
+            </div>
+          </div>
+          <div>
+            <label>Hari aktif</label>
+            <div class="timer-days" id="timerDays">
+              <label><input type="checkbox" value="1"> Sen</label>
+              <label><input type="checkbox" value="2"> Sel</label>
+              <label><input type="checkbox" value="3"> Rab</label>
+              <label><input type="checkbox" value="4"> Kam</label>
+              <label><input type="checkbox" value="5"> Jum</label>
+              <label><input type="checkbox" value="6"> Sab</label>
+              <label><input type="checkbox" value="0"> Min</label>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="timer-save" id="timerSave">Simpan Pengaturan</button>
+        <p class="template-help" id="timerScheduleInfo">Jadwal aktif setiap hari.</p>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <script type="module">
@@ -1044,6 +1178,289 @@ function hapusTemplateTerpilih() {
   activityTemplates = activityTemplates.filter(t => t.id !== template.id);
   saveTemplates();
 }
+
+
+/* =========================================================
+   NOTES: disimpan di Firebase agar tersinkron antar perangkat
+========================================================= */
+const notesList = document.getElementById('notesList');
+const noteForm = document.getElementById('noteForm');
+const noteInput = document.getElementById('noteInput');
+const noteSubmit = document.getElementById('noteSubmit');
+let notes = [];
+let editingNoteId = null;
+
+function renderNotes() {
+  if (!notes.length) {
+    notesList.innerHTML = '<div class="empty">Belum ada note. Tambahkan pengingat pertamamu.</div>';
+    return;
+  }
+  notesList.innerHTML = notes
+    .slice()
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+    .map(note => `
+      <div class="note-item">
+        <div class="note-content">${escapeHtml(note.text)}</div>
+        <div class="note-actions">
+          <button type="button" class="note-edit" onclick="editNote('${note.id}')">Edit</button>
+          <button type="button" class="note-remove" onclick="removeNote('${note.id}')">Hapus</button>
+        </div>
+      </div>
+    `).join('');
+}
+
+async function saveNote(event) {
+  event.preventDefault();
+  const text = noteInput.value.trim();
+  if (!text) return;
+  if (!firebaseReady) {
+    alert('Masih menghubungkan ke server, mohon tunggu...');
+    return;
+  }
+  try {
+    if (editingNoteId) {
+      await update(ref(db, 'notes/' + editingNoteId), { text, updatedAt: Date.now() });
+    } else {
+      const newNoteRef = push(ref(db, 'notes'));
+      await set(newNoteRef, { text, createdAt: Date.now(), updatedAt: Date.now() });
+    }
+    noteInput.value = '';
+    editingNoteId = null;
+    noteSubmit.textContent = '＋ Tambah Note';
+  } catch (error) {
+    alert('Note gagal disimpan: ' + error.message);
+  }
+}
+
+function editNote(id) {
+  const note = notes.find(item => item.id === id);
+  if (!note) return;
+  editingNoteId = id;
+  noteInput.value = note.text || '';
+  noteSubmit.textContent = 'Simpan Edit';
+  noteInput.focus();
+}
+
+async function removeNote(id) {
+  const note = notes.find(item => item.id === id);
+  if (!note || !confirm('Hapus note ini?')) return;
+  try {
+    await remove(ref(db, 'notes/' + id));
+    if (editingNoteId === id) {
+      editingNoteId = null;
+      noteInput.value = '';
+      noteSubmit.textContent = '＋ Tambah Note';
+    }
+  } catch (error) {
+    alert('Note gagal dihapus: ' + error.message);
+  }
+}
+
+window.editNote = editNote;
+window.removeNote = removeNote;
+noteForm.addEventListener('submit', saveNote);
+
+onValue(ref(db, 'notes'), snapshot => {
+  const data = snapshot.val() || {};
+  notes = Object.keys(data).map(id => ({ id, ...data[id] }));
+  renderNotes();
+}, error => {
+  console.error('Gagal memuat notes:', error);
+  notesList.innerHTML = '<div class="empty">Note tidak dapat dimuat. Periksa koneksi.</div>';
+});
+
+/* =========================================================
+   LOCK-IN TIMER: pengaturan hari dan durasi tersimpan lokal
+========================================================= */
+const TIMER_STORAGE_KEY = 'activityHarianLockInSettings';
+const TIMER_STATE_KEY = 'activityHarianLockInState';
+const TIMER_COMPLETED_KEY = 'activityHarianLockInCompleted';
+const timerCompleted = document.getElementById('timerCompleted');
+const timerCompletedLabel = document.getElementById('timerCompletedLabel');
+const timerDisplay = document.getElementById('timerDisplay');
+const timerStatus = document.getElementById('timerStatus');
+const timerMinutesInput = document.getElementById('timerMinutes');
+const timerDaysBox = document.getElementById('timerDays');
+const timerScheduleInfo = document.getElementById('timerScheduleInfo');
+
+function loadTimerSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(TIMER_STORAGE_KEY) || 'null');
+    if (saved && Number.isFinite(Number(saved.minutes))) {
+      return {
+        minutes: Math.min(600, Math.max(1, Number(saved.minutes))),
+        days: Array.isArray(saved.days) ? saved.days.map(Number).filter(d => d >= 0 && d <= 6) : [0,1,2,3,4,5,6]
+      };
+    }
+  } catch (error) { console.warn('Pengaturan timer tidak terbaca:', error); }
+  return { minutes: 25, days: [0,1,2,3,4,5,6] };
+}
+
+let timerSettings = loadTimerSettings();
+let timerRemaining = timerSettings.minutes * 60;
+let timerInterval = null;
+let timerEndAt = null;
+let timerRunning = false;
+
+function renderTimerSettings() {
+  timerMinutesInput.value = timerSettings.minutes;
+  timerDaysBox.querySelectorAll('input[type="checkbox"]').forEach(input => {
+    input.checked = timerSettings.days.includes(Number(input.value));
+  });
+  if (timerSettings.days.length === 7) {
+    timerScheduleInfo.textContent = '🟢 Jadwal lock-in aktif setiap hari.';
+  } else if (timerSettings.days.length === 0) {
+    timerScheduleInfo.textContent = '⚪ Belum ada hari aktif. Pilih minimal satu hari.';
+  } else {
+    const labels = [...timerSettings.days].sort((a,b) => [1,2,3,4,5,6,0].indexOf(a)-[1,2,3,4,5,6,0].indexOf(b)).map(day => NAMA_HARI[day]);
+    timerScheduleInfo.textContent = '🟢 Jadwal lock-in aktif setiap: ' + labels.join(', ') + '.';
+  }
+}
+
+function formatTimer(seconds) {
+  const safe = Math.max(0, Math.ceil(seconds));
+  return String(Math.floor(safe / 60)).padStart(2, '0') + ':' + String(safe % 60).padStart(2, '0');
+}
+
+function updateTimerDisplay() {
+  timerDisplay.textContent = formatTimer(timerRemaining);
+}
+
+function setTimerCompleted(completed) {
+  timerCompleted.checked = Boolean(completed);
+  timerCompletedLabel.textContent = completed
+    ? 'Sesi selesai — target waktu tercapai!'
+    : 'Sesi belum selesai';
+  if (completed) {
+    localStorage.setItem(TIMER_COMPLETED_KEY, 'true');
+  } else {
+    localStorage.removeItem(TIMER_COMPLETED_KEY);
+  }
+}
+
+function saveTimerSettings() {
+  const minutes = Number(timerMinutesInput.value);
+  const days = [...timerDaysBox.querySelectorAll('input:checked')].map(input => Number(input.value));
+  if (!Number.isInteger(minutes) || minutes < 1 || minutes > 600) {
+    alert('Durasi harus berupa bilangan bulat antara 1 sampai 600 menit.');
+    timerMinutesInput.focus();
+    return;
+  }
+  if (days.length === 0) {
+    alert('Pilih minimal satu hari aktif.');
+    return;
+  }
+  if (timerRunning) {
+    alert('Jeda atau reset timer terlebih dahulu sebelum mengubah pengaturan.');
+    return;
+  }
+  timerSettings = { minutes, days };
+  localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(timerSettings));
+  timerRemaining = minutes * 60;
+  localStorage.removeItem(TIMER_STATE_KEY);
+  setTimerCompleted(false);
+  renderTimerSettings();
+  updateTimerDisplay();
+  timerStatus.textContent = 'Pengaturan berhasil disimpan. Siap untuk belajar!';
+}
+
+function finishTimer(showAlert = true) {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerRunning = false;
+  timerRemaining = 0;
+  timerEndAt = null;
+  localStorage.removeItem(TIMER_STATE_KEY);
+  setTimerCompleted(true);
+  updateTimerDisplay();
+  timerStatus.textContent = '🎉 Sesi belajar selesai. Waktunya istirahat sejenak!';
+  if (showAlert) {
+    alert('Sesi Lock In selesai! Bagus, kamu sudah menyelesaikan waktu fokus.');
+  }
+}
+
+function tickTimer() {
+  if (!timerRunning || !timerEndAt) return;
+  timerRemaining = Math.max(0, Math.ceil((timerEndAt - Date.now()) / 1000));
+  updateTimerDisplay();
+  if (timerRemaining <= 0) finishTimer();
+}
+
+function startTimer() {
+  if (timerRunning) return;
+  const today = new Date().getDay();
+  if (!timerSettings.days.includes(today)) {
+    timerStatus.textContent = 'Hari ini bukan hari aktif lock-in. Ubah jadwal jika ingin mulai.';
+    return;
+  }
+  if (timerRemaining <= 0) timerRemaining = timerSettings.minutes * 60;
+  setTimerCompleted(false);
+  timerRunning = true;
+  timerEndAt = Date.now() + timerRemaining * 1000;
+  localStorage.setItem(TIMER_STATE_KEY, JSON.stringify({ endAt: timerEndAt }));
+  timerStatus.textContent = '🔥 Fokus belajar — tetap konsisten!';
+  clearInterval(timerInterval);
+  timerInterval = setInterval(tickTimer, 250);
+  tickTimer();
+}
+
+function pauseTimer() {
+  if (!timerRunning) return;
+  tickTimer();
+  if (!timerRunning) return;
+  timerRunning = false;
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerEndAt = null;
+  localStorage.removeItem(TIMER_STATE_KEY);
+  timerStatus.textContent = 'Timer dijeda. Tekan Mulai untuk melanjutkan.';
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerRunning = false;
+  timerEndAt = null;
+  timerRemaining = timerSettings.minutes * 60;
+  localStorage.removeItem(TIMER_STATE_KEY);
+  setTimerCompleted(false);
+  updateTimerDisplay();
+  timerStatus.textContent = 'Timer di-reset. Siap untuk mulai fokus.';
+}
+
+document.getElementById('timerSave').addEventListener('click', saveTimerSettings);
+document.getElementById('timerStart').addEventListener('click', startTimer);
+document.getElementById('timerPause').addEventListener('click', pauseTimer);
+document.getElementById('timerReset').addEventListener('click', resetTimer);
+
+document.querySelectorAll('.timer-presets button').forEach(button => {
+  button.addEventListener('click', () => {
+    timerMinutesInput.value = button.dataset.minutes;
+  });
+});
+
+renderTimerSettings();
+updateTimerDisplay();
+setTimerCompleted(localStorage.getItem(TIMER_COMPLETED_KEY) === 'true');
+
+// Pulihkan hitung mundur bila halaman dimuat ulang saat timer berjalan.
+try {
+  const savedTimerState = JSON.parse(localStorage.getItem(TIMER_STATE_KEY) || 'null');
+  if (savedTimerState && Number(savedTimerState.endAt) > Date.now()) {
+    timerEndAt = Number(savedTimerState.endAt);
+    timerRemaining = Math.ceil((timerEndAt - Date.now()) / 1000);
+    timerRunning = true;
+    timerStatus.textContent = '🔥 Timer dilanjutkan dari sesi sebelumnya.';
+    timerInterval = setInterval(tickTimer, 250);
+    tickTimer();
+  } else if (savedTimerState) {
+    // Timer sudah mencapai batas waktu saat halaman tertutup.
+    finishTimer(false);
+  }
+} catch (error) {
+  localStorage.removeItem(TIMER_STATE_KEY);
+}
+
 
 /* =========================================================
    TANGGAL HARI INI
