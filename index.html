@@ -636,6 +636,21 @@ header p { opacity: 0.9; }
   .filter-bar { width: 100%; }
   .filter-bar button { flex: 1; }
 }
+
+/* APP MENU & MULTI-PAGE */
+header{position:relative;padding-top:8px}.app-toolbar{position:absolute;top:0;right:0;display:flex;align-items:center;gap:12px}.toolbar-caption{font-size:.68rem;letter-spacing:.16em;font-weight:800;opacity:.75}.menu-wrap{position:relative}.menu-toggle{width:42px;height:42px;border:1px solid rgba(255,255,255,.4);border-radius:13px;background:rgba(255,255,255,.17);color:#fff;font-size:1.8rem;line-height:1;cursor:pointer}.menu-toggle:hover{background:rgba(255,255,255,.28)}.app-menu{position:absolute;z-index:30;right:0;top:50px;width:210px;padding:8px;background:#fff;border:1px solid #ececf5;border-radius:14px;box-shadow:0 16px 40px rgba(28,24,66,.22);text-align:left}.app-menu button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;border-radius:9px;background:transparent;color:#3e4260;font-weight:650;cursor:pointer;text-align:left}.app-menu button:hover,.app-menu button.active{background:#f0efff;color:#5b4bb7}
+.page-view{display:none;animation:pageIn .22s ease}.page-view.active{display:block}@keyframes pageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.notes-timer-panel{grid-template-columns:1fr}#lockinPanel{max-width:720px;width:100%;margin:0 auto}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin:8px 0 22px;padding:24px 26px;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:18px;background:linear-gradient(120deg,rgba(35,30,95,.34),rgba(255,255,255,.13));box-shadow:0 12px 28px rgba(37,25,91,.13);text-align:left}.page-heading h2{font-size:1.65rem;margin:4px 0 5px}.page-heading p{font-size:.9rem;opacity:.88}.eyebrow{font-size:.68rem;letter-spacing:.16em;font-weight:800;opacity:.8}
+.guide-toolbar{display:flex;align-items:center;gap:10px}.mode-label{font-size:.8rem;color:#fff;opacity:.85}.toolbar-btn,.btn-primary,.btn-soft{border:0;border-radius:10px;padding:10px 15px;font-weight:750;cursor:pointer}.toolbar-btn{background:#fff;color:#5b4bb7;box-shadow:0 4px 14px rgba(0,0,0,.1)}.toolbar-btn.enabled{background:#ffe8b3;color:#855400}
+.guide-editor,.notes-page-card,.stats-detail-card{background:#fff;border:1px solid #ececf5;border-radius:16px;padding:22px;box-shadow:0 10px 28px rgba(20,20,60,.10);margin-bottom:20px}.guide-form{display:grid;gap:12px}.guide-form input,.guide-form textarea{width:100%;border:1.5px solid #e2e3ef;border-radius:10px;padding:12px 14px;font:inherit;color:#30334a;background:#fbfbff;outline:none}.guide-form input:focus,.guide-form textarea:focus{border-color:#8173dc;box-shadow:0 0 0 3px rgba(129,115,220,.12)}.guide-form textarea{resize:vertical;line-height:1.65}.guide-form-actions{display:flex;justify-content:flex-end;gap:8px}.btn-primary{color:#fff;background:linear-gradient(135deg,#667eea,#764ba2)}.btn-soft{color:#555;background:#f0f1f7}
+.guides-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.guide-card{background:#fff;border:1px solid #e9e8f5;border-radius:15px;padding:19px;box-shadow:0 8px 22px rgba(20,20,60,.09);text-align:left;border-top:4px solid #8275d8}.guide-card h3{color:#353653;font-size:1.05rem;margin-bottom:9px;overflow-wrap:anywhere}.guide-card p{color:#666981;font-size:.9rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.guide-card-meta{display:flex;justify-content:space-between;gap:10px;color:#9293a7;font-size:.74rem;margin-bottom:10px}.guide-card-actions{display:flex;gap:7px;margin-top:14px}.guide-card-actions button{border:0;border-radius:8px;padding:7px 10px;cursor:pointer;font-weight:700;font-size:.78rem}.guide-edit-btn{background:#eeeaff;color:#5b4bb7}.guide-delete-btn{background:#fff0f0;color:#c92a2a}
+.notes-page-card .feature-card{box-shadow:none;padding:0}.notes-page-card .feature-card h2{display:none}.notes-page-card .feature-subtitle{margin-bottom:14px}.notes-page-card #notesList{max-height:65vh;overflow:auto}
+.stats-range{display:flex;justify-content:center;gap:8px;margin:0 auto 18px;padding:6px;width:max-content;max-width:100%;border-radius:13px;background:rgba(255,255,255,.18)}.stats-range button{padding:9px 18px;border:1px solid rgba(255,255,255,.35);border-radius:9px;background:transparent;color:#fff;font-weight:750;cursor:pointer}.stats-range button.active,.stats-range button:hover{background:#fff;color:#5b4bb7}
+.stats-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}.stats-card{padding:21px;border-radius:15px;background:#fff;box-shadow:0 9px 24px rgba(20,20,60,.12);display:flex;flex-direction:column;gap:5px;min-width:0}.stats-label{font-size:.83rem;font-weight:750;color:#6d6e83}.stats-card strong{font-size:2.2rem;color:#353653;letter-spacing:-.04em}.stats-card small{color:#85869a}.stats-completed{border-top:4px solid #40b879}.stats-missed{border-top:4px solid #f07878}.stats-total{border-top:4px solid #8b80df}.progress-track{height:8px;background:#eff0f6;border-radius:20px;overflow:hidden;margin-top:10px}.progress-track span{display:block;height:100%;width:0;border-radius:20px;transition:width .3s ease}.stats-completed .progress-track span{background:#40b879}.stats-missed .progress-track span{background:#f07878}.stats-total-note{color:#9293a7;font-size:.75rem;margin-top:8px}
+.stats-detail-card{text-align:left}.stats-detail-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}.stats-detail-heading h3{color:#353653;font-size:1.05rem;margin-bottom:5px}.stats-detail-heading p{color:#85869a;font-size:.82rem}.detail-count{flex-shrink:0;padding:6px 10px;border-radius:20px;background:#fff0f0;color:#c34e4e;font-size:.78rem;font-weight:800}.category-breakdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.category-stat{background:#f8f8fd;border:1px solid #ededf5;border-radius:11px;padding:13px}.category-stat span{display:block;color:#777990;font-size:.77rem;margin-bottom:5px}.category-stat strong{color:#454660;font-size:1.2rem}.stats-task-list{border-top:1px solid #eeeef5;margin-top:18px;padding-top:16px}.stats-task-list h4{color:#4a4b64;margin-bottom:10px}.stats-missed-item{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid #f0f0f5;color:#4e5068;font-size:.86rem}.stats-missed-item small{display:block;color:#9293a7;margin-top:3px}.stats-status-pill{align-self:center;white-space:nowrap;border-radius:20px;padding:4px 8px;font-size:.7rem;font-weight:800;background:#fff2df;color:#98631c}.stats-status-pill.no{background:#fff0f0;color:#c34e4e}
+@media(max-width:800px){.stats-summary{grid-template-columns:1fr 1fr}.stats-total{grid-column:1/-1}.guides-grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.toolbar-caption{display:none}header h1{padding:0 45px;font-size:1.55rem}.page-heading{padding:18px}.page-heading h2{font-size:1.35rem}.guides-grid,.stats-summary,.category-breakdown{grid-template-columns:1fr}.stats-total{grid-column:auto}.guide-toolbar{width:100%;justify-content:space-between}.stats-detail-heading{flex-direction:column}.stats-missed-item{align-items:flex-start}}
+
 </style>
 </head>
 
@@ -648,7 +663,21 @@ header p { opacity: 0.9; }
     <div id="connectionStatus" class="connection-status loading">
       ⏳ Menghubungkan...
     </div>
+    <div class="app-toolbar">
+      <span class="toolbar-caption">ACTIVITY HARIAN</span>
+      <div class="menu-wrap">
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Buka menu" aria-expanded="false">⋮</button>
+        <nav id="appMenu" class="app-menu" hidden>
+          <button type="button" data-page="dashboardPage">⌂ <span>Dashboard</span></button>
+          <button type="button" data-page="guidePage">▤ <span>Panduan</span></button>
+          <button type="button" data-page="notesPage">✎ <span>Notes</span></button>
+          <button type="button" data-page="statsPage">▥ <span>Statistik</span></button>
+        </nav>
+      </div>
+    </div>
   </header>
+
+  <main id="dashboardPage" class="page-view active">
 
   <!-- FILTER -->
   <div class="filter-section">
@@ -790,16 +819,6 @@ header p { opacity: 0.9; }
 
   <!-- CATATAN PRIBADI DAN LOCK-IN TIMER -->
   <section class="notes-timer-panel">
-    <div class="feature-card" id="notesPanel">
-      <h2>📝 Notes & Pengingat</h2>
-      <p class="feature-subtitle">Catatan terpisah untuk pesan penting agar tidak terlupa.</p>
-      <form class="note-form" id="noteForm">
-        <input id="noteInput" type="text" maxlength="500" placeholder="Tulis pengingat atau pesan..." autocomplete="off" required>
-        <button type="submit" id="noteSubmit">＋ Tambah Note</button>
-      </form>
-      <div id="notesList"><div class="empty">Belum ada note.</div></div>
-    </div>
-
     <div class="feature-card" id="lockinPanel">
       <h2>⏱️ Lock In — Timer Belajar</h2>
       <p class="feature-subtitle">Atur durasi fokus dan hari aktif belajar.</p>
@@ -844,6 +863,53 @@ header p { opacity: 0.9; }
         <p class="template-help" id="timerScheduleInfo">Jadwal aktif setiap hari.</p>
       </div>
     </div>
+
+  </section>
+  </main>
+
+  <section id="guidePage" class="page-view">
+    <div class="page-heading">
+      <div><span class="eyebrow">PUSAT INFORMASI</span><h2>📚 Panduan</h2><p>Kumpulan panduan pribadi yang bisa kamu simpan dan baca kapan saja.</p></div>
+      <div class="guide-toolbar"><span id="guideModeLabel" class="mode-label">Mode baca</span><button type="button" id="guideSettingsBtn" class="toolbar-btn">⚙ Pengaturan</button></div>
+    </div>
+    <div id="guideEditor" class="guide-editor" hidden>
+      <form id="guideForm" class="guide-form">
+        <input id="guideTitle" type="text" maxlength="100" placeholder="Judul panduan, misalnya: Rutinitas pagi" required>
+        <textarea id="guideBody" rows="6" maxlength="10000" placeholder="Tulis langkah-langkah, catatan, atau hal penting di sini..." required></textarea>
+        <div class="guide-form-actions"><button type="button" id="guideCancelBtn" class="btn-soft">Batal</button><button type="submit" id="guideSubmitBtn" class="btn-primary">＋ Simpan Panduan</button></div>
+      </form>
+    </div>
+    <div id="guidesList" class="guides-grid"><div class="empty">Memuat panduan...</div></div>
+  </section>
+
+  <section id="notesPage" class="page-view">
+    <div class="page-heading"><div><span class="eyebrow">CATATAN PRIBADI</span><h2>📝 Notes</h2><p>Semua catatan dan pengingat tersimpan di cloud dan tersinkron antar perangkat.</p></div></div>
+    <div class="notes-page-card">    <div class="feature-card" id="notesPanel">
+      <h2>📝 Notes & Pengingat</h2>
+      <p class="feature-subtitle">Catatan terpisah untuk pesan penting agar tidak terlupa.</p>
+      <form class="note-form" id="noteForm">
+        <input id="noteInput" type="text" maxlength="500" placeholder="Tulis pengingat atau pesan..." autocomplete="off" required>
+        <button type="submit" id="noteSubmit">＋ Tambah Note</button>
+      </form>
+      <div id="notesList"><div class="empty">Belum ada note.</div></div>
+    </div></div>
+  </section>
+
+  <section id="statsPage" class="page-view">
+    <div class="page-heading"><div><span class="eyebrow">RINGKASAN PERFORMA</span><h2>📊 Statistik Aktivitas</h2><p>Pantau konsistensi aktivitas berdasarkan rentang waktu.</p></div></div>
+    <div class="stats-range" role="group" aria-label="Rentang statistik">
+      <button type="button" class="active" data-stats-range="1d">1D</button><button type="button" data-stats-range="1w">1 Week</button><button type="button" data-stats-range="1m">1 Month</button>
+    </div>
+    <div class="stats-summary">
+      <article class="stats-card stats-completed"><span class="stats-label">Terlaksana</span><strong id="statsDonePercent">0%</strong><small id="statsDoneCount">0 aktivitas</small><div class="progress-track"><span id="statsDoneBar"></span></div></article>
+      <article class="stats-card stats-missed"><span class="stats-label">Tidak terlaksana</span><strong id="statsMissedPercent">0%</strong><small id="statsMissedCount">0 aktivitas</small><div class="progress-track"><span id="statsMissedBar"></span></div></article>
+      <article class="stats-card stats-total"><span class="stats-label">Total aktivitas</span><strong id="statsTotalCount">0</strong><small id="statsRangeLabel">Hari ini</small><div class="stats-total-note">Termasuk status belum dan tidak terlaksana.</div></article>
+    </div>
+    <div class="stats-detail-card">
+      <div class="stats-detail-heading"><div><h3>Rincian yang belum terlaksana</h3><p>Status “Belum” dan “Tidak” dikelompokkan berdasarkan kategori.</p></div><span id="statsMissedTotal" class="detail-count">0 aktivitas</span></div>
+      <div id="statsCategoryBreakdown" class="category-breakdown"></div>
+      <div class="stats-task-list"><h4>Daftar aktivitas</h4><div id="statsMissedList"><div class="empty">Belum ada data.</div></div></div>
+    </div>
   </section>
 
 </div>
@@ -880,6 +946,122 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
+
+/* NAVIGASI MENU */
+const menuToggle = document.getElementById('menuToggle');
+const appMenu = document.getElementById('appMenu');
+const pageIds = ['dashboardPage','guidePage','notesPage','statsPage'];
+function showPage(pageId) {
+  if (!pageIds.includes(pageId)) return;
+  pageIds.forEach(id => document.getElementById(id).classList.toggle('active', id === pageId));
+  appMenu.querySelectorAll('[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
+  appMenu.hidden = true;
+  menuToggle.setAttribute('aria-expanded','false');
+  if (pageId === 'statsPage') renderStatistics();
+}
+menuToggle.addEventListener('click', () => {
+  appMenu.hidden = !appMenu.hidden;
+  menuToggle.setAttribute('aria-expanded',String(!appMenu.hidden));
+});
+appMenu.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => showPage(b.dataset.page)));
+document.addEventListener('click', e => {
+  if (!e.target.closest('.menu-wrap')) { appMenu.hidden = true; menuToggle.setAttribute('aria-expanded','false'); }
+});
+
+/* PANDUAN: mode baca secara default; pengeditan dibuka melalui tombol pengaturan */
+const guidesList = document.getElementById('guidesList');
+const guideEditor = document.getElementById('guideEditor');
+const guideForm = document.getElementById('guideForm');
+const guideTitle = document.getElementById('guideTitle');
+const guideBody = document.getElementById('guideBody');
+const guideSettingsBtn = document.getElementById('guideSettingsBtn');
+const guideModeLabel = document.getElementById('guideModeLabel');
+const guideSubmitBtn = document.getElementById('guideSubmitBtn');
+const guideCancelBtn = document.getElementById('guideCancelBtn');
+let guides = [], guideEditMode = false, editingGuideId = null;
+function resetGuideForm() { editingGuideId = null; guideForm.reset(); guideSubmitBtn.textContent = '＋ Simpan Panduan'; }
+function setGuideEditMode(enabled) {
+  guideEditMode = Boolean(enabled);
+  guideEditor.hidden = !guideEditMode;
+  guideSettingsBtn.classList.toggle('enabled',guideEditMode);
+  guideSettingsBtn.textContent = guideEditMode ? '✓ Selesai Mengedit' : '⚙ Pengaturan';
+  guideModeLabel.textContent = guideEditMode ? 'Mode pengeditan aktif' : 'Mode baca';
+  if (!guideEditMode) resetGuideForm();
+  renderGuides();
+}
+guideSettingsBtn.addEventListener('click',() => setGuideEditMode(!guideEditMode));
+function renderGuides() {
+  if (!guides.length) {
+    guidesList.innerHTML = `<div class="feature-card"><div class="empty">${guideEditMode ? 'Belum ada panduan. Tambahkan melalui formulir di atas.' : 'Belum ada panduan yang tersedia.'}</div></div>`;
+    return;
+  }
+  guidesList.innerHTML = guides.slice().sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0)).map(g=>`
+    <article class="guide-card">
+      <div class="guide-card-meta"><span>📖 PANDUAN</span><span>${formatTanggal(new Date(g.updatedAt||g.createdAt||Date.now()).toISOString().slice(0,10))}</span></div>
+      <h3>${escapeHtml(g.title)}</h3><p>${escapeHtml(g.body)}</p>
+      ${guideEditMode ? `<div class="guide-card-actions"><button type="button" class="guide-edit-btn" data-guide-edit="${escapeHtml(g.id)}">✎ Edit</button><button type="button" class="guide-delete-btn" data-guide-delete="${escapeHtml(g.id)}">Hapus</button></div>` : ''}
+    </article>`).join('');
+  guidesList.querySelectorAll('[data-guide-edit]').forEach(b=>b.addEventListener('click',()=>{
+    const g=guides.find(x=>x.id===b.dataset.guideEdit); if(!g)return;
+    editingGuideId=g.id; guideTitle.value=g.title||''; guideBody.value=g.body||'';
+    guideSubmitBtn.textContent='Simpan Perubahan'; guideEditor.hidden=false; guideTitle.focus();
+    guideEditor.scrollIntoView({behavior:'smooth',block:'center'});
+  }));
+  guidesList.querySelectorAll('[data-guide-delete]').forEach(b=>b.addEventListener('click',async()=>{
+    const g=guides.find(x=>x.id===b.dataset.guideDelete); if(!g||!confirm(`Hapus panduan "${g.title}"?`))return;
+    try{await remove(ref(db,'guides/'+g.id));}catch(err){alert('Panduan gagal dihapus: '+err.message);}
+  }));
+}
+guideCancelBtn.addEventListener('click',resetGuideForm);
+guideForm.addEventListener('submit',async e=>{
+  e.preventDefault(); if(!guideEditMode)return;
+  const title=guideTitle.value.trim(), body=guideBody.value.trim(); if(!title||!body)return;
+  if(!firebaseReady){alert('Masih menghubungkan ke server, mohon tunggu...');return;}
+  const now=Date.now();
+  try{
+    if(editingGuideId) await update(ref(db,'guides/'+editingGuideId),{title,body,updatedAt:now});
+    else {const r=push(ref(db,'guides'));await set(r,{title,body,createdAt:now,updatedAt:now});}
+    resetGuideForm();
+  }catch(err){alert('Panduan gagal disimpan: '+err.message);}
+});
+onValue(ref(db,'guides'),snapshot=>{
+  const data=snapshot.val()||{}; guides=Object.keys(data).map(id=>({id,...data[id]})); renderGuides();
+},err=>{console.error('Gagal memuat panduan:',err);guidesList.innerHTML='<div class="empty">Panduan tidak dapat dimuat. Periksa koneksi.</div>';});
+
+/* STATISTIK */
+let statsRange='1d';
+const categoryNames={tugas:'📌 Tugas',jadwal:'🗓️ Jadwal',kegiatan:'🎯 Kegiatan',main:'🎮 Main'};
+function localDateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function renderStatistics(){
+  const days=statsRange==='1d'?1:statsRange==='1w'?7:30;
+  const today=new Date(), endKey=localDateKey(today);
+  const startKey=localDateKey(new Date(today.getFullYear(),today.getMonth(),today.getDate()-(days-1)));
+  const scoped=activities.filter(a=>a.tanggal&&a.tanggal>=startKey&&a.tanggal<=endKey);
+  const done=scoped.filter(a=>a.status==='terlaksana').length, missed=scoped.length-done;
+  const donePct=scoped.length?Math.round(done/scoped.length*100):0, missedPct=scoped.length?100-donePct:0;
+  document.getElementById('statsDonePercent').textContent=donePct+'%';
+  document.getElementById('statsMissedPercent').textContent=missedPct+'%';
+  document.getElementById('statsDoneCount').textContent=`${done} dari ${scoped.length} aktivitas`;
+  document.getElementById('statsMissedCount').textContent=`${missed} dari ${scoped.length} aktivitas`;
+  document.getElementById('statsTotalCount').textContent=scoped.length;
+  document.getElementById('statsRangeLabel').textContent=statsRange==='1d'?'Hari ini':statsRange==='1w'?'7 hari terakhir':'30 hari terakhir';
+  document.getElementById('statsDoneBar').style.width=donePct+'%';
+  document.getElementById('statsMissedBar').style.width=missedPct+'%';
+  document.getElementById('statsMissedTotal').textContent=`${missed} aktivitas`;
+  document.getElementById('statsCategoryBreakdown').innerHTML=KATEGORI_LIST.map(c=>{
+    const n=scoped.filter(a=>a.kategori===c&&a.status!=='terlaksana').length;
+    return `<div class="category-stat"><span>${categoryNames[c]}</span><strong>${n}</strong></div>`;
+  }).join('');
+  const pending=scoped.filter(a=>a.status!=='terlaksana').sort((a,b)=>`${a.tanggal}_${a.jam||''}`.localeCompare(`${b.tanggal}_${b.jam||''}`));
+  document.getElementById('statsMissedList').innerHTML=pending.length?pending.map(a=>`
+    <div class="stats-missed-item"><div><strong>${escapeHtml(a.nama)}</strong><small>${categoryNames[a.kategori]||escapeHtml(a.kategori)} · ${formatTanggal(a.tanggal)} · ${escapeHtml(a.jam||'-')}</small></div><span class="stats-status-pill ${a.status==='tidak'?'no':''}">${a.status==='tidak'?'Tidak terlaksana':'Belum terlaksana'}</span></div>`).join(''):'<div class="empty">Tidak ada aktivitas yang tertinggal pada periode ini. Mantap! 🎉</div>';
+}
+document.querySelectorAll('[data-stats-range]').forEach(b=>b.addEventListener('click',()=>{
+  statsRange=b.dataset.statsRange;
+  document.querySelectorAll('[data-stats-range]').forEach(x=>x.classList.toggle('active',x===b));
+  renderStatistics();
+}));
+
 
 /* =========================================================
    STATE
@@ -1893,6 +2075,7 @@ onValue(activitiesRef, function (snapshot) {
   firebaseReady = true;
   setConnectionStatus('online', '🟢 Tersambung ke Cloud');
   render();
+  renderStatistics();
   buatAktivitasRutinUntukHariIni();
 
 }, function (error) {
