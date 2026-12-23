@@ -241,8 +241,8 @@ header p { opacity: 0.9; }
 .col-tugas .badge { background: #ff6b6b; }
 .col-jadwal .column-header { border-color: #4dabf7; }
 .col-jadwal .badge { background: #4dabf7; }
-.col-main .column-header { border-color: #51cf66; }
-.col-main .badge { background: #51cf66; }
+.col-istirahat .column-header { border-color: #51cf66; }
+.col-istirahat .badge { background: #51cf66; }
 .col-kegiatan .column-header { border-color: #ffa94d; }
 .col-kegiatan .badge { background: #ffa94d; }
 
@@ -266,7 +266,7 @@ header p { opacity: 0.9; }
 
 .col-tugas .item { border-left-color: #ff6b6b; }
 .col-jadwal .item { border-left-color: #4dabf7; }
-.col-main .item { border-left-color: #51cf66; }
+.col-istirahat .item { border-left-color: #51cf66; }
 .col-kegiatan .item { border-left-color: #ffa94d; }
 
 .item-top {
@@ -575,6 +575,26 @@ header p { opacity: 0.9; }
 .note-actions button { padding: 6px 8px; font-size: .78rem; }
 .note-edit { background: #e7f5ff; color: #1864ab; }
 .note-remove { background: #fff0f0; color: #c92a2a; }
+.note-form.note-entry-form { grid-template-columns: minmax(130px, .8fr) minmax(105px, .6fr) minmax(180px, 2fr) auto; align-items: center; }
+.note-image-tools[hidden] { display:none !important; }
+.note-image-tools { grid-column: 1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:9px; }
+.note-image-pick { display:inline-flex; align-items:center; gap:7px; padding:8px 12px; border-radius:8px; background:#eef0ff; color:#5145a3; font-size:.84rem; font-weight:700; cursor:pointer; }
+.note-image-pick input { display:none; }
+.note-image-hint { color:#888; font-size:.76rem; }
+.note-image-preview { display:flex; flex-wrap:wrap; gap:8px; width:100%; }
+.note-image-preview-item { position:relative; width:76px; height:76px; border-radius:9px; overflow:hidden; border:1px solid #ddd; background:#f5f5f5; }
+.note-image-preview-item img { width:100%; height:100%; object-fit:cover; }
+.note-image-preview-item button { position:absolute; top:3px; right:3px; padding:2px 6px; border:0; border-radius:50%; background:#222c; color:#fff; cursor:pointer; }
+.note-images { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.note-image-card { position:relative; width:min(180px, 42%); }
+.note-image-card img { display:block; width:100%; max-height:180px; object-fit:cover; border-radius:9px; border:1px solid #e2e2e2; cursor:zoom-in; }
+.note-image-delete { margin-top:4px; border:0; border-radius:6px; padding:4px 7px; background:#fff0f0; color:#c92a2a; font-size:.72rem; cursor:pointer; }
+@media(max-width:700px) {
+  .note-form.note-entry-form { grid-template-columns:1fr 1fr; }
+  .note-form.note-entry-form #noteInput { grid-column:1 / -1; }
+  .note-form.note-entry-form #noteSubmit { grid-column:1 / -1; }
+}
+
 .timer-display {
   text-align: center; font-size: clamp(2.5rem, 7vw, 4rem); font-weight: 800;
   letter-spacing: 2px; color: #5b4b9a; padding: 12px 0;
@@ -669,6 +689,12 @@ header{position:relative;padding-top:8px}.app-toolbar{position:absolute;top:0;ri
 
 @media(max-width:800px){.stats-summary{grid-template-columns:1fr 1fr}.stats-total{grid-column:1/-1}.guides-grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.toolbar-caption{display:none}header h1{padding:0 45px;font-size:1.55rem}.page-heading{padding:18px}.page-heading h2{font-size:1.35rem}.guides-grid,.stats-summary,.category-breakdown{grid-template-columns:1fr}.stats-total{grid-column:auto}.guide-toolbar{width:100%;justify-content:space-between}.stats-detail-heading{flex-direction:column}.stats-missed-item{align-items:flex-start}}
 
+
+/* Notes: header, notes, dan target */
+.notes-header-tools{margin-bottom:12px}.note-header-form{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}.note-header-form input,.note-entry-form select{min-width:0;padding:10px;border:1.5px solid #e1e2ee;border-radius:8px;background:#fbfbff;font:inherit}.note-header-form button{border:0;border-radius:8px;padding:9px 13px;background:#eeeaff;color:#5b4bb7;font-weight:750;cursor:pointer}.note-entry-form{grid-template-columns:1.1fr .8fr 2fr auto}.note-group{margin:14px 0 18px}.note-group-heading{font-size:1rem;color:#514b86;padding:10px 12px;background:#f0efff;border-radius:9px;margin-bottom:9px}.note-item.is-target{border-left-color:#f0a33a}.note-item.is-checked{opacity:.72;background:#f0fbf3;border-left-color:#40b879}.note-target-check{display:flex;align-items:center;gap:7px;font-size:.82rem;color:#32865a;margin-top:7px}.note-target-check input{width:16px;height:16px;accent-color:#40b879}
+.red-day-wrap{display:flex;justify-content:flex-end;margin:18px 2px 4px}.red-day-details{width:min(100%,560px);color:rgba(255,255,255,.85);font-size:.78rem}.red-day-details summary{width:max-content;margin-left:auto;cursor:pointer;list-style:none;padding:5px 9px;border:1px solid rgba(255,255,255,.25);border-radius:20px;background:rgba(255,255,255,.09);font-size:.72rem;opacity:.8}.red-day-details summary::-webkit-details-marker{display:none}.red-day-form{margin-top:9px;padding:14px;background:rgba(255,255,255,.96);border-radius:12px;color:#555;display:grid;gap:7px}.red-day-form p{font-size:.8rem;color:#888;margin-bottom:3px}.red-day-form label{font-weight:700;font-size:.78rem}.red-day-form textarea{width:100%;resize:vertical;border:1px solid #ddd;border-radius:8px;padding:9px;font:inherit}.red-day-save{justify-self:end;border:0;border-radius:8px;padding:8px 12px;background:#e76f78;color:#fff;font-weight:700;cursor:pointer}.red-day-entry{margin-top:8px;padding:10px;background:rgba(255,255,255,.94);border-radius:9px;color:#555}.red-day-entry strong{color:#b84b55}.red-day-entry p{margin-top:4px;white-space:pre-wrap}
+@media(max-width:600px){.note-entry-form{grid-template-columns:1fr 1fr}.note-entry-form input{grid-column:1/-1}.note-entry-form button{grid-column:1/-1}.note-header-form{grid-template-columns:1fr}.note-header-form button{width:100%}}
+
 </style>
 </head>
 
@@ -677,7 +703,7 @@ header{position:relative;padding-top:8px}.app-toolbar{position:absolute;top:0;ri
 
   <header>
     <h1>📋 Activity Harian</h1>
-    <p>Kelola tugas, jadwal, kegiatan, dan waktu main kamu</p>
+    <p>Kelola tugas, jadwal, kegiatan, dan waktu istirahat kamu</p>
     <div id="connectionStatus" class="connection-status loading">
       ⏳ Menghubungkan...
     </div>
@@ -741,7 +767,7 @@ header{position:relative;padding-top:8px}.app-toolbar{position:absolute;top:0;ri
           <option value="tugas">📌 Tugas</option>
           <option value="jadwal">🗓️ Jadwal</option>
           <option value="kegiatan">🎯 Kegiatan</option>
-          <option value="main">🎮 Main</option>
+          <option value="istirahat">🌿 Istirahat</option>
         </select>
       </div>
 
@@ -825,12 +851,12 @@ header{position:relative;padding-top:8px}.app-toolbar{position:absolute;top:0;ri
       <div id="list-kegiatan"></div>
     </div>
 
-    <div class="column col-main">
+    <div class="column col-istirahat">
       <div class="column-header">
-        <h2>🎮 Main</h2>
-        <span class="badge" id="count-main">0</span>
+        <h2>🌿 Istirahat</h2>
+        <span class="badge" id="count-istirahat">0</span>
       </div>
-      <div id="list-main"></div>
+      <div id="list-istirahat"></div>
     </div>
   </div>
 
@@ -883,6 +909,21 @@ header{position:relative;padding-top:8px}.app-toolbar{position:absolute;top:0;ri
     </div>
 
   </section>
+
+  <div class="red-day-wrap">
+    <details id="redDayDetails" class="red-day-details">
+      <summary>＋ Tandai Red Day</summary>
+      <form id="redDayForm" class="red-day-form">
+        <p>Catat hari yang terasa berat tanpa menghakimi diri sendiri.</p>
+        <label for="redDayWhy">Why — Apa alasannya?</label>
+        <textarea id="redDayWhy" rows="2" maxlength="1000" placeholder="Tuliskan alasan atau hal yang terjadi..."></textarea>
+        <label for="redDaySolution">Solution — Apa langkah kecil berikutnya?</label>
+        <textarea id="redDaySolution" rows="2" maxlength="1000" placeholder="Tuliskan solusi atau rencana perbaikan..."></textarea>
+        <button type="submit" class="red-day-save">Simpan Red Day</button>
+      </form>
+      <div id="redDayHistory"></div>
+    </details>
+  </div>
   </main>
 
   <section id="guidePage" class="page-view">
@@ -905,9 +946,24 @@ header{position:relative;padding-top:8px}.app-toolbar{position:absolute;top:0;ri
     <div class="notes-page-card">    <div class="feature-card" id="notesPanel">
       <h2>📝 Notes & Pengingat</h2>
       <p class="feature-subtitle">Catatan terpisah untuk pesan penting agar tidak terlupa.</p>
-      <form class="note-form" id="noteForm">
-        <input id="noteInput" type="text" maxlength="500" placeholder="Tulis pengingat atau pesan..." autocomplete="off" required>
-        <button type="submit" id="noteSubmit">＋ Tambah Note</button>
+      <div class="notes-header-tools">
+        <form id="noteHeaderForm" class="note-header-form">
+          <input id="noteHeaderInput" type="text" maxlength="100" placeholder="Nama header baru, misalnya: Target Bulanan" autocomplete="off">
+          <button type="submit">＋ Buat Header</button>
+        </form>
+      </div>
+      <form class="note-form note-entry-form" id="noteForm">
+        <select id="noteHeaderSelect" aria-label="Pilih header"><option value="">Tanpa header</option></select>
+        <select id="noteType" aria-label="Kategori catatan"><option value="note">📝 Notes</option><option value="target">🎯 Target</option></select>
+        <input id="noteInput" type="text" maxlength="500" placeholder="Tulis note atau target..." autocomplete="off">
+        <button type="submit" id="noteSubmit">＋ Tambah</button>
+        <div class="note-image-tools" id="noteImageTools">
+          <label class="note-image-pick">🖼️ Tambah gambar
+            <input id="noteImageInput" type="file" accept="image/*" multiple>
+          </label>
+          <span class="note-image-hint">Maksimal 5 gambar per catatan. Gambar dikompres otomatis.</span>
+          <div class="note-image-preview" id="noteImagePreview"></div>
+        </div>
       </form>
       <div id="notesList"><div class="empty">Belum ada note.</div></div>
     </div></div>
@@ -960,6 +1016,15 @@ import {
   remove,
   update
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+import {
+  getFirestore,
+  collection,
+  doc,
+  setDoc,
+  deleteDoc,
+  onSnapshot,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 /* =========================================================
    KONFIGURASI FIREBASE
@@ -977,6 +1042,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
+const firestore = getFirestore(app);
 
 /* NAVIGASI MENU */
 const menuToggle = document.getElementById('menuToggle');
@@ -1062,7 +1128,7 @@ onValue(ref(db,'guides'),snapshot=>{
 /* STATISTIK */
 let statsRange='1d';
 let selectedStatsDate=null;
-const categoryNames={tugas:'📌 Tugas',jadwal:'🗓️ Jadwal',kegiatan:'🎯 Kegiatan',main:'🎮 Main'};
+const categoryNames={tugas:'📌 Tugas',jadwal:'🗓️ Jadwal',kegiatan:'🎯 Kegiatan',istirahat:'🌿 Istirahat',main:'🌿 Istirahat'};
 function localDateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function getStatsRangeDates(){
   const days=statsRange==='1d'?1:statsRange==='1w'?7:30;
@@ -1157,7 +1223,7 @@ let filterMode = 'today';
 let filterTanggal = '';
 let firebaseReady = false;
 
-const KATEGORI_LIST = ['tugas', 'jadwal', 'kegiatan', 'main'];
+const KATEGORI_LIST = ['tugas', 'jadwal', 'kegiatan', 'istirahat'];
 
 /* =========================================================
    ELEMENT
@@ -1192,6 +1258,7 @@ function loadTemplates() {
     return Array.isArray(saved)
       ? saved.filter(t => t && t.id && t.nama).map(t => ({
           ...t,
+          kategori: t.kategori === 'main' ? 'istirahat' : t.kategori,
           hariPenetapan: Array.isArray(t.hariPenetapan) ? t.hariPenetapan : []
         }))
       : [];
@@ -1353,7 +1420,8 @@ function labelKategori(kategori) {
     tugas: '📌 Tugas',
     jadwal: '🗓️ Jadwal',
     kegiatan: '🎯 Kegiatan',
-    main: '🎮 Main'
+    istirahat: '🌿 Istirahat',
+    main: '🌿 Istirahat'
   };
   return labels[kategori] || kategori;
 }
@@ -1455,94 +1523,274 @@ function hapusTemplateTerpilih() {
 
 
 /* =========================================================
-   NOTES: disimpan di Firebase agar tersinkron antar perangkat
+   NOTES & TARGET + GAMBAR: teks di Realtime Database,
+   gambar terkompresi di Cloud Firestore
 ========================================================= */
 const notesList = document.getElementById('notesList');
 const noteForm = document.getElementById('noteForm');
 const noteInput = document.getElementById('noteInput');
 const noteSubmit = document.getElementById('noteSubmit');
-let notes = [];
-let editingNoteId = null;
+const noteType = document.getElementById('noteType');
+const noteHeaderSelect = document.getElementById('noteHeaderSelect');
+const noteHeaderForm = document.getElementById('noteHeaderForm');
+const noteHeaderInput = document.getElementById('noteHeaderInput');
+const noteImageInput = document.getElementById('noteImageInput');
+const noteImagePreview = document.getElementById('noteImagePreview');
+const noteImageTools = document.getElementById('noteImageTools');
+let notes = [], noteHeaders = [], noteImages = [], editingNoteId = null;
+let pendingNoteImages = [];
 
+function renderNoteImagePreview() {
+  noteImagePreview.innerHTML = pendingNoteImages.map((image,index)=>`
+    <div class="note-image-preview-item">
+      <img src="${image.dataUrl}" alt="Pratinjau gambar ${index+1}">
+      <button type="button" data-pending-image-remove="${index}" aria-label="Hapus gambar pilihan">×</button>
+    </div>`).join('');
+  noteImagePreview.querySelectorAll('[data-pending-image-remove]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      pendingNoteImages.splice(Number(button.dataset.pendingImageRemove),1);
+      renderNoteImagePreview();
+    });
+  });
+}
+function resetNoteEditor() {
+  editingNoteId=null;
+  noteInput.value='';
+  noteType.value='note';
+  noteHeaderSelect.value='';
+  pendingNoteImages=[];
+  renderNoteImagePreview();
+  noteSubmit.textContent='＋ Tambah';
+  noteImageTools.hidden=false;
+}
+function syncNoteImageTools() {
+  const isNote=noteType.value==='note';
+  noteImageTools.hidden=!isNote;
+  if(!isNote){pendingNoteImages=[];renderNoteImagePreview();}
+}
+noteType.addEventListener('change',syncNoteImageTools);
+
+function compressNoteImage(file) {
+  return new Promise((resolve,reject)=>{
+    if(!file.type.startsWith('image/')) return reject(new Error('File yang dipilih bukan gambar.'));
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error('Gambar tidak dapat dibaca.'));
+    reader.onload=()=>{
+      const image=new Image();
+      image.onerror=()=>reject(new Error('Gambar tidak dapat dibuka.'));
+      image.onload=()=>{
+        const maxSide=1280;
+        const scale=Math.min(1,maxSide/Math.max(image.width,image.height));
+        const canvas=document.createElement('canvas');
+        canvas.width=Math.max(1,Math.round(image.width*scale));
+        canvas.height=Math.max(1,Math.round(image.height*scale));
+        const ctx=canvas.getContext('2d');
+        ctx.fillStyle='#ffffff';
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(image,0,0,canvas.width,canvas.height);
+        let quality=.76, dataUrl='';
+        do {
+          dataUrl=canvas.toDataURL('image/jpeg',quality);
+          quality-=.08;
+        } while(dataUrl.length>780000 && quality>=.36);
+        if(dataUrl.length>850000) return reject(new Error(`Ukuran gambar "${file.name}" masih terlalu besar setelah dikompres. Pilih gambar yang lebih kecil.`));
+        resolve({dataUrl,contentType:'image/jpeg',name:file.name});
+      };
+      image.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+noteImageInput.addEventListener('change',async()=>{
+  const files=Array.from(noteImageInput.files||[]);
+  noteImageInput.value='';
+  const alreadyAttached=editingNoteId?getImagesForNote(editingNoteId).length:0;
+  const remaining=Math.max(0,5-alreadyAttached-pendingNoteImages.length);
+  if(files.length>remaining){alert(`Maksimal 5 gambar per catatan. Kamu masih bisa menambahkan ${remaining} gambar.`);}
+  for(const file of files.slice(0,Math.max(0,remaining))){
+    try{
+      const compressed=await compressNoteImage(file);
+      pendingNoteImages.push(compressed);
+      renderNoteImagePreview();
+    }catch(error){alert(error.message);}
+  }
+});
+
+function renderNoteHeaderOptions() {
+  const selected = noteHeaderSelect.value;
+  noteHeaderSelect.innerHTML = '<option value="">Tanpa header</option>' +
+    noteHeaders.slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0))
+      .map(h=>`<option value="${escapeHtml(h.id)}">${escapeHtml(h.title)}</option>`).join('');
+  if (noteHeaders.some(h=>h.id===selected)) noteHeaderSelect.value=selected;
+}
+function getImagesForNote(noteId) {
+  return noteImages.filter(image=>image.noteId===noteId);
+}
 function renderNotes() {
   if (!notes.length) {
-    notesList.innerHTML = '<div class="empty">Belum ada note. Tambahkan pengingat pertamamu.</div>';
+    notesList.innerHTML = '<div class="empty">Belum ada note atau target. Tambahkan melalui formulir di atas.</div>';
     return;
   }
-  notesList.innerHTML = notes
-    .slice()
-    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
-    .map(note => `
-      <div class="note-item">
-        <div class="note-content">${escapeHtml(note.text)}</div>
-        <div class="note-actions">
-          <button type="button" class="note-edit" onclick="editNote('${note.id}')">Edit</button>
-          <button type="button" class="note-remove" onclick="removeNote('${note.id}')">Hapus</button>
-        </div>
-      </div>
-    `).join('');
+  const sorted = notes.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  const groups = [{id:'',title:'Catatan tanpa header'}, ...noteHeaders];
+  const rendered = [];
+  groups.forEach(group=>{
+    const groupNotes=sorted.filter(n=>(n.headerId||'')===group.id);
+    if (!groupNotes.length) return;
+    rendered.push(`<section class="note-group">
+      <h3 class="note-group-heading">▤ ${escapeHtml(group.title)}</h3>
+      ${groupNotes.map(note=>{
+        const isTarget=note.type==='target', checked=Boolean(note.completed);
+        const images=isTarget?[]:getImagesForNote(note.id);
+        return `<div class="note-item ${isTarget?'is-target':''} ${checked?'is-checked':''}">
+          <div style="min-width:0;flex:1">
+            <div class="note-content">${escapeHtml(note.text)}</div>
+            ${isTarget?`<label class="note-target-check"><input type="checkbox" data-target-check="${escapeHtml(note.id)}" ${checked?'checked':''}> ${checked?'Target tercapai':'Tandai jika sudah tercapai'}</label>`:`<small style="display:block;color:#999;margin-top:6px">📝 Notes</small>`}
+            ${images.length?`<div class="note-images">${images.map(image=>`
+              <div class="note-image-card">
+                <img src="${image.imageData}" alt="Gambar pada catatan" data-image-open="${escapeHtml(image.id)}">
+                <button type="button" class="note-image-delete" data-image-delete="${escapeHtml(image.id)}">Hapus gambar</button>
+              </div>`).join('')}</div>`:''}
+          </div>
+          <div class="note-actions">
+            <button type="button" class="note-edit" onclick="editNote('${note.id}')">Edit</button>
+            <button type="button" class="note-remove" onclick="removeNote('${note.id}')">Hapus</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </section>`);
+  });
+  notesList.innerHTML=rendered.join('')||'<div class="empty">Belum ada isi pada header ini.</div>';
+  notesList.querySelectorAll('[data-target-check]').forEach(input=>input.addEventListener('change',async()=>{
+    try { await update(ref(db,'notes/'+input.dataset.targetCheck),{completed:input.checked,updatedAt:Date.now()}); }
+    catch(error){alert('Status target gagal diperbarui: '+error.message);}
+  }));
+  notesList.querySelectorAll('[data-image-delete]').forEach(button=>button.addEventListener('click',async()=>{
+    const image=noteImages.find(item=>item.id===button.dataset.imageDelete);
+    if(!image||!confirm('Hapus gambar ini dari catatan?'))return;
+    try{await deleteDoc(doc(firestore,'notesImages',image.id));}
+    catch(error){alert('Gambar gagal dihapus: '+error.message);}
+  }));
+  notesList.querySelectorAll('[data-image-open]').forEach(img=>img.addEventListener('click',()=>{
+    const image=noteImages.find(item=>item.id===img.dataset.imageOpen);
+    if(!image)return;
+    const popup=window.open();
+    if(popup){popup.document.write(`<title>Gambar Notes</title><img src="${image.imageData}" style="max-width:100%;height:auto;display:block;margin:auto">`);popup.document.close();}
+  }));
 }
+noteHeaderForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const title=noteHeaderInput.value.trim(); if(!title)return;
+  if(!firebaseReady){alert('Masih menghubungkan ke server, mohon tunggu...');return;}
+  try{
+    const r=push(ref(db,'noteHeaders'));
+    await set(r,{title,createdAt:Date.now()});
+    noteHeaderInput.value='';
+    noteHeaderSelect.value=r.key;
+  }catch(error){alert('Header gagal dibuat: '+error.message);}
+});
+onValue(ref(db,'noteHeaders'),snapshot=>{
+  const data=snapshot.val()||{};
+  noteHeaders=Object.keys(data).map(id=>({id,...data[id]}));
+  renderNoteHeaderOptions(); renderNotes();
+},error=>console.error('Gagal memuat header notes:',error));
 
 async function saveNote(event) {
   event.preventDefault();
-  const text = noteInput.value.trim();
-  if (!text) return;
-  if (!firebaseReady) {
-    alert('Masih menghubungkan ke server, mohon tunggu...');
-    return;
-  }
-  try {
-    if (editingNoteId) {
-      await update(ref(db, 'notes/' + editingNoteId), { text, updatedAt: Date.now() });
-    } else {
-      const newNoteRef = push(ref(db, 'notes'));
-      await set(newNoteRef, { text, createdAt: Date.now(), updatedAt: Date.now() });
+  const text=noteInput.value.trim(); if(!text && !pendingNoteImages.length)return;
+  if(!firebaseReady){alert('Masih menghubungkan ke server, mohon tunggu...');return;}
+  const type=noteType.value==='target'?'target':'note';
+  const headerId=noteHeaderSelect.value||'';
+  try{
+    let noteId=editingNoteId;
+    const now=Date.now();
+    if(!noteId){
+      const noteRef=push(ref(db,'notes'));
+      noteId=noteRef.key;
+      await set(noteRef,{text,type,headerId,completed:false,createdAt:now,updatedAt:now});
+    }else{
+      await update(ref(db,'notes/'+noteId),{text,type,headerId,updatedAt:now});
     }
-    noteInput.value = '';
-    editingNoteId = null;
-    noteSubmit.textContent = '＋ Tambah Note';
-  } catch (error) {
-    alert('Note gagal disimpan: ' + error.message);
-  }
+    if(type==='note' && pendingNoteImages.length){
+      for(const image of pendingNoteImages){
+        const imageRef=doc(collection(firestore,'notesImages'));
+        await setDoc(imageRef,{
+          noteId,
+          imageData:image.dataUrl,
+          contentType:image.contentType,
+          createdAt:serverTimestamp()
+        });
+      }
+    }
+    resetNoteEditor();
+  }catch(error){alert('Note gagal disimpan: '+error.message);}
 }
-
-function editNote(id) {
-  const note = notes.find(item => item.id === id);
-  if (!note) return;
-  editingNoteId = id;
-  noteInput.value = note.text || '';
-  noteSubmit.textContent = 'Simpan Edit';
+function editNote(id){
+  const note=notes.find(item=>item.id===id); if(!note)return;
+  editingNoteId=id;
+  noteInput.value=note.text||'';
+  noteType.value=note.type==='target'?'target':'note';
+  noteHeaderSelect.value=note.headerId||'';
+  pendingNoteImages=[];
+  renderNoteImagePreview();
+  noteSubmit.textContent='Simpan Edit';
+  syncNoteImageTools();
   noteInput.focus();
 }
-
-async function removeNote(id) {
-  const note = notes.find(item => item.id === id);
-  if (!note || !confirm('Hapus note ini?')) return;
-  try {
-    await remove(ref(db, 'notes/' + id));
-    if (editingNoteId === id) {
-      editingNoteId = null;
-      noteInput.value = '';
-      noteSubmit.textContent = '＋ Tambah Note';
-    }
-  } catch (error) {
-    alert('Note gagal dihapus: ' + error.message);
-  }
+async function removeNote(id){
+  const note=notes.find(item=>item.id===id); if(!note||!confirm('Hapus catatan ini beserta gambarnya?'))return;
+  try{
+    const relatedImages=getImagesForNote(id);
+    for(const image of relatedImages) await deleteDoc(doc(firestore,'notesImages',image.id));
+    await remove(ref(db,'notes/'+id));
+    if(editingNoteId===id)resetNoteEditor();
+  }catch(error){alert('Note gagal dihapus: '+error.message);}
 }
-
-window.editNote = editNote;
-window.removeNote = removeNote;
-noteForm.addEventListener('submit', saveNote);
-
-onValue(ref(db, 'notes'), snapshot => {
-  const data = snapshot.val() || {};
-  notes = Object.keys(data).map(id => ({ id, ...data[id] }));
+window.editNote=editNote; window.removeNote=removeNote;
+noteForm.addEventListener('submit',saveNote);
+onValue(ref(db,'notes'),snapshot=>{
+  const data=snapshot.val()||{};
+  notes=Object.keys(data).map(id=>({id,...data[id]}));
   renderNotes();
-}, error => {
-  console.error('Gagal memuat notes:', error);
-  notesList.innerHTML = '<div class="empty">Note tidak dapat dimuat. Periksa koneksi.</div>';
+},error=>{console.error('Gagal memuat notes:',error);notesList.innerHTML='<div class="empty">Notes tidak dapat dimuat. Periksa koneksi.</div>';});
+onSnapshot(collection(firestore,'notesImages'),snapshot=>{
+  noteImages=snapshot.docs.map(item=>({id:item.id,...item.data()}));
+  renderNotes();
+},error=>{
+  console.error('Gagal memuat gambar Notes dari Firestore:',error);
+  notesList.insertAdjacentHTML('beforeend','<div class="empty">Gambar Notes tidak dapat dimuat. Periksa Firestore Rules.</div>');
 });
 
+/* RED DAY: catatan refleksi harian */
+const redDayForm=document.getElementById('redDayForm');
+const redDayWhy=document.getElementById('redDayWhy');
+const redDaySolution=document.getElementById('redDaySolution');
+const redDayHistory=document.getElementById('redDayHistory');
+const redDayDetails=document.getElementById('redDayDetails');
+let redDays=[];
+function renderRedDays(){
+  redDayHistory.innerHTML=redDays.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(day=>
+    `<article class="red-day-entry"><strong>🔴 ${formatTanggal(day.date||'')}</strong>
+      <p><b>Why:</b> ${escapeHtml(day.why||'-')}</p><p><b>Solution:</b> ${escapeHtml(day.solution||'-')}</p>
+    </article>`).join('');
+}
+onValue(ref(db,'redDays'),snapshot=>{
+  const data=snapshot.val()||{};
+  redDays=Object.keys(data).map(id=>({id,...data[id]})); renderRedDays();
+},error=>console.error('Gagal memuat Red Day:',error));
+redDayForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!firebaseReady){alert('Masih menghubungkan ke server, mohon tunggu...');return;}
+  const date=localDateKey(new Date()),why=redDayWhy.value.trim(),solution=redDaySolution.value.trim();
+  if(!why&&!solution){alert('Isi minimal salah satu kolom Why atau Solution.');return;}
+  try{
+    const existing=redDays.find(day=>day.date===date);
+    const payload={date,why,solution,updatedAt:Date.now(),createdAt:existing?.createdAt||Date.now()};
+    if(existing) await update(ref(db,'redDays/'+existing.id),payload);
+    else {const r=push(ref(db,'redDays'));await set(r,payload);}
+    redDayForm.reset();redDayDetails.open=false;
+  }catch(error){alert('Red Day gagal disimpan: '+error.message);}
+});
 /* =========================================================
    LOCK-IN TIMER: pengaturan hari dan durasi tersimpan lokal
 ========================================================= */
@@ -1849,7 +2097,7 @@ function render() {
   KATEGORI_LIST.forEach(function (kategori) {
     const list = document.getElementById('list-' + kategori);
 
-    let items = activities.filter(a => a.kategori === kategori);
+    let items = activities.filter(a => a.kategori === kategori || (kategori === 'istirahat' && a.kategori === 'main'));
 
     // Filter tanggal
     if (filterMode !== 'all' && filterTanggal) {
