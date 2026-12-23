@@ -649,6 +649,24 @@ header{position:relative;padding-top:8px}.app-toolbar{position:absolute;top:0;ri
 .stats-range{display:flex;justify-content:center;gap:8px;margin:0 auto 18px;padding:6px;width:max-content;max-width:100%;border-radius:13px;background:rgba(255,255,255,.18)}.stats-range button{padding:9px 18px;border:1px solid rgba(255,255,255,.35);border-radius:9px;background:transparent;color:#fff;font-weight:750;cursor:pointer}.stats-range button.active,.stats-range button:hover{background:#fff;color:#5b4bb7}
 .stats-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}.stats-card{padding:21px;border-radius:15px;background:#fff;box-shadow:0 9px 24px rgba(20,20,60,.12);display:flex;flex-direction:column;gap:5px;min-width:0}.stats-label{font-size:.83rem;font-weight:750;color:#6d6e83}.stats-card strong{font-size:2.2rem;color:#353653;letter-spacing:-.04em}.stats-card small{color:#85869a}.stats-completed{border-top:4px solid #40b879}.stats-missed{border-top:4px solid #f07878}.stats-total{border-top:4px solid #8b80df}.progress-track{height:8px;background:#eff0f6;border-radius:20px;overflow:hidden;margin-top:10px}.progress-track span{display:block;height:100%;width:0;border-radius:20px;transition:width .3s ease}.stats-completed .progress-track span{background:#40b879}.stats-missed .progress-track span{background:#f07878}.stats-total-note{color:#9293a7;font-size:.75rem;margin-top:8px}
 .stats-detail-card{text-align:left}.stats-detail-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}.stats-detail-heading h3{color:#353653;font-size:1.05rem;margin-bottom:5px}.stats-detail-heading p{color:#85869a;font-size:.82rem}.detail-count{flex-shrink:0;padding:6px 10px;border-radius:20px;background:#fff0f0;color:#c34e4e;font-size:.78rem;font-weight:800}.category-breakdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.category-stat{background:#f8f8fd;border:1px solid #ededf5;border-radius:11px;padding:13px}.category-stat span{display:block;color:#777990;font-size:.77rem;margin-bottom:5px}.category-stat strong{color:#454660;font-size:1.2rem}.stats-task-list{border-top:1px solid #eeeef5;margin-top:18px;padding-top:16px}.stats-task-list h4{color:#4a4b64;margin-bottom:10px}.stats-missed-item{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid #f0f0f5;color:#4e5068;font-size:.86rem}.stats-missed-item small{display:block;color:#9293a7;margin-top:3px}.stats-status-pill{align-self:center;white-space:nowrap;border-radius:20px;padding:4px 8px;font-size:.7rem;font-weight:800;background:#fff2df;color:#98631c}.stats-status-pill.no{background:#fff0f0;color:#c34e4e}
+.stats-daily-list{display:grid;gap:10px;margin:0 0 20px}
+.stats-day-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;background:#fff;border:1px solid #ececf5;border-radius:13px;padding:15px 17px;box-shadow:0 6px 18px rgba(20,20,60,.07)}
+.stats-day-name{font-weight:800;color:#3f405d;margin-bottom:5px}
+.stats-day-meta{font-size:.78rem;color:#85869a}
+.stats-day-progress{display:flex;align-items:center;gap:10px;margin-top:9px}
+.stats-day-progress .progress-track{flex:1;margin:0;min-width:70px}
+.stats-day-percent{font-weight:800;color:#32865a;min-width:42px;font-size:1rem}
+.stats-day-actions{display:flex;align-items:center;gap:8px}
+.stats-day-button{border:0;border-radius:9px;padding:9px 13px;background:#eeeaff;color:#5b4bb7;font-weight:800;cursor:pointer;white-space:nowrap}
+.stats-back-button{border:0;border-radius:9px;padding:8px 12px;background:#f0f1f7;color:#555;font-weight:750;cursor:pointer}
+.stats-day-detail{margin-bottom:20px;padding:26px}.stats-detail-page-heading{align-items:center}.stats-day-summary{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}.stats-day-summary .stats-card{min-height:145px}.stats-day-summary .progress-track{margin-top:auto}.stats-detail-page-heading .stats-back-button{background:#fff;color:#5b4bb7;padding:11px 15px;box-shadow:0 5px 16px rgba(0,0,0,.1)}@media(max-width:600px){.stats-day-detail{padding:17px}.stats-day-summary{grid-template-columns:1fr}.stats-detail-page-heading .stats-back-button{width:100%}}
+.stats-detail-section{margin-top:17px}
+.stats-detail-section h4{font-size:.95rem;color:#454660;margin-bottom:8px}
+.stats-done-item{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid #f0f0f5;color:#4e5068;font-size:.86rem}
+.stats-done-item small{display:block;color:#9293a7;margin-top:3px}
+.stats-status-pill.yes{background:#e8f8ee;color:#27834c}
+@media(max-width:600px){.stats-day-row{grid-template-columns:1fr}.stats-day-actions{justify-content:space-between}.stats-day-progress{gap:7px}}
+
 @media(max-width:800px){.stats-summary{grid-template-columns:1fr 1fr}.stats-total{grid-column:1/-1}.guides-grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.toolbar-caption{display:none}header h1{padding:0 45px;font-size:1.55rem}.page-heading{padding:18px}.page-heading h2{font-size:1.35rem}.guides-grid,.stats-summary,.category-breakdown{grid-template-columns:1fr}.stats-total{grid-column:auto}.guide-toolbar{width:100%;justify-content:space-between}.stats-detail-heading{flex-direction:column}.stats-missed-item{align-items:flex-start}}
 
 </style>
@@ -905,10 +923,22 @@ header{position:relative;padding-top:8px}.app-toolbar{position:absolute;top:0;ri
       <article class="stats-card stats-missed"><span class="stats-label">Tidak terlaksana</span><strong id="statsMissedPercent">0%</strong><small id="statsMissedCount">0 aktivitas</small><div class="progress-track"><span id="statsMissedBar"></span></div></article>
       <article class="stats-card stats-total"><span class="stats-label">Total aktivitas</span><strong id="statsTotalCount">0</strong><small id="statsRangeLabel">Hari ini</small><div class="stats-total-note">Termasuk status belum dan tidak terlaksana.</div></article>
     </div>
-    <div class="stats-detail-card">
-      <div class="stats-detail-heading"><div><h3>Rincian yang belum terlaksana</h3><p>Status “Belum” dan “Tidak” dikelompokkan berdasarkan kategori.</p></div><span id="statsMissedTotal" class="detail-count">0 aktivitas</span></div>
-      <div id="statsCategoryBreakdown" class="category-breakdown"></div>
-      <div class="stats-task-list"><h4>Daftar aktivitas</h4><div id="statsMissedList"><div class="empty">Belum ada data.</div></div></div>
+    <div id="statsDailyList" class="stats-daily-list" hidden></div>
+  </section>
+
+  <section id="statsDetailPage" class="page-view">
+    <div class="page-heading stats-detail-page-heading">
+      <div><span class="eyebrow">RINCIAN HARIAN</span><h2>📋 Detail Aktivitas</h2><p id="statsDaySubtitle">Rincian aktivitas pada tanggal terpilih.</p></div>
+      <button type="button" id="statsBackButton" class="stats-back-button">← Kembali ke Statistik</button>
+    </div>
+    <div class="stats-detail-card stats-day-detail">
+      <div class="stats-detail-heading"><div><h3 id="statsDayTitle">Detail Aktivitas</h3><p>Ringkasan pelaksanaan aktivitas pada tanggal ini.</p></div></div>
+      <div class="stats-summary stats-day-summary">
+        <article class="stats-card stats-completed"><span class="stats-label">Terlaksana</span><strong id="statsDayDonePercent">0%</strong><small id="statsDayDoneCount">0 aktivitas</small><div class="progress-track"><span id="statsDayDoneBar"></span></div></article>
+        <article class="stats-card stats-missed"><span class="stats-label">Belum / Tidak terlaksana</span><strong id="statsDayMissedPercent">0%</strong><small id="statsDayMissedCount">0 aktivitas</small><div class="progress-track"><span id="statsDayMissedBar"></span></div></article>
+      </div>
+      <div class="stats-detail-section"><h4>✔️ Aktivitas Terlaksana</h4><div id="statsDayDoneList"></div></div>
+      <div class="stats-detail-section"><h4>⚠️ Aktivitas Tidak / Belum Terlaksana</h4><div id="statsDayMissedList"></div></div>
     </div>
   </section>
 
@@ -924,6 +954,7 @@ import {
   getDatabase,
   ref,
   onValue,
+  get,
   push,
   set,
   remove,
@@ -950,7 +981,7 @@ const db = getDatabase(app);
 /* NAVIGASI MENU */
 const menuToggle = document.getElementById('menuToggle');
 const appMenu = document.getElementById('appMenu');
-const pageIds = ['dashboardPage','guidePage','notesPage','statsPage'];
+const pageIds = ['dashboardPage','guidePage','notesPage','statsPage','statsDetailPage'];
 function showPage(pageId) {
   if (!pageIds.includes(pageId)) return;
   pageIds.forEach(id => document.getElementById(id).classList.toggle('active', id === pageId));
@@ -1030,12 +1061,47 @@ onValue(ref(db,'guides'),snapshot=>{
 
 /* STATISTIK */
 let statsRange='1d';
+let selectedStatsDate=null;
 const categoryNames={tugas:'📌 Tugas',jadwal:'🗓️ Jadwal',kegiatan:'🎯 Kegiatan',main:'🎮 Main'};
 function localDateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
-function renderStatistics(){
+function getStatsRangeDates(){
   const days=statsRange==='1d'?1:statsRange==='1w'?7:30;
-  const today=new Date(), endKey=localDateKey(today);
-  const startKey=localDateKey(new Date(today.getFullYear(),today.getMonth(),today.getDate()-(days-1)));
+  const today=new Date();
+  return Array.from({length:days},(_,i)=>{
+    const d=new Date(today.getFullYear(),today.getMonth(),today.getDate()-(days-1-i));
+    return localDateKey(d);
+  });
+}
+function getStatsForDate(dateKey){
+  const list=activities.filter(a=>a.tanggal===dateKey);
+  const done=list.filter(a=>a.status==='terlaksana');
+  const missed=list.filter(a=>a.status!=='terlaksana');
+  return {list,done,missed,donePct:list.length?Math.round(done.length/list.length*100):0,
+    missedPct:list.length?Math.round(missed.length/list.length*100):0};
+}
+function renderStatsDayDetail(dateKey){
+  const data=getStatsForDate(dateKey);
+  selectedStatsDate=dateKey;
+  document.getElementById('statsDayTitle').textContent='Detail Aktivitas';
+  document.getElementById('statsDaySubtitle').textContent=formatTanggal(dateKey)+' · '+data.list.length+' aktivitas';
+  document.getElementById('statsDayDonePercent').textContent=data.donePct+'%';
+  document.getElementById('statsDayMissedPercent').textContent=data.missedPct+'%';
+  document.getElementById('statsDayDoneCount').textContent=data.done.length+' aktivitas';
+  document.getElementById('statsDayMissedCount').textContent=data.missed.length+' aktivitas';
+  document.getElementById('statsDayDoneBar').style.width=data.donePct+'%';
+  document.getElementById('statsDayMissedBar').style.width=data.missedPct+'%';
+  const renderRows=(items,emptyText,isDone)=>items.length?items.slice().sort((a,b)=>(a.jam||'').localeCompare(b.jam||'')).map(a=>`
+    <div class="${isDone?'stats-done-item':'stats-missed-item'}">
+      <div><strong>${escapeHtml(a.nama)}</strong><small>${categoryNames[a.kategori]||escapeHtml(a.kategori)} · ${escapeHtml(a.jam||'-')}${a.keterangan?' · '+escapeHtml(a.keterangan):''}</small></div>
+      <span class="stats-status-pill ${isDone?'yes':a.status==='tidak'?'no':''}">${isDone?'Terlaksana':a.status==='tidak'?'Tidak terlaksana':'Belum terlaksana'}</span>
+    </div>`).join(''):`<div class="empty">${emptyText}</div>`;
+  document.getElementById('statsDayDoneList').innerHTML=renderRows(data.done,'Belum ada aktivitas yang terlaksana.',true);
+  document.getElementById('statsDayMissedList').innerHTML=renderRows(data.missed,'Tidak ada aktivitas yang tertinggal. Mantap! 🎉',false);
+  showPage('statsDetailPage');
+}
+function renderStatistics(){
+  const dates=getStatsRangeDates();
+  const startKey=dates[0], endKey=dates[dates.length-1];
   const scoped=activities.filter(a=>a.tanggal&&a.tanggal>=startKey&&a.tanggal<=endKey);
   const done=scoped.filter(a=>a.status==='terlaksana').length, missed=scoped.length-done;
   const donePct=scoped.length?Math.round(done/scoped.length*100):0, missedPct=scoped.length?100-donePct:0;
@@ -1047,27 +1113,41 @@ function renderStatistics(){
   document.getElementById('statsRangeLabel').textContent=statsRange==='1d'?'Hari ini':statsRange==='1w'?'7 hari terakhir':'30 hari terakhir';
   document.getElementById('statsDoneBar').style.width=donePct+'%';
   document.getElementById('statsMissedBar').style.width=missedPct+'%';
-  document.getElementById('statsMissedTotal').textContent=`${missed} aktivitas`;
-  document.getElementById('statsCategoryBreakdown').innerHTML=KATEGORI_LIST.map(c=>{
-    const n=scoped.filter(a=>a.kategori===c&&a.status!=='terlaksana').length;
-    return `<div class="category-stat"><span>${categoryNames[c]}</span><strong>${n}</strong></div>`;
-  }).join('');
-  const pending=scoped.filter(a=>a.status!=='terlaksana').sort((a,b)=>`${a.tanggal}_${a.jam||''}`.localeCompare(`${b.tanggal}_${b.jam||''}`));
-  document.getElementById('statsMissedList').innerHTML=pending.length?pending.map(a=>`
-    <div class="stats-missed-item"><div><strong>${escapeHtml(a.nama)}</strong><small>${categoryNames[a.kategori]||escapeHtml(a.kategori)} · ${formatTanggal(a.tanggal)} · ${escapeHtml(a.jam||'-')}</small></div><span class="stats-status-pill ${a.status==='tidak'?'no':''}">${a.status==='tidak'?'Tidak terlaksana':'Belum terlaksana'}</span></div>`).join(''):'<div class="empty">Tidak ada aktivitas yang tertinggal pada periode ini. Mantap! 🎉</div>';
+
+  const dailyList=document.getElementById('statsDailyList');
+  if(statsRange==='1d'){
+    dailyList.hidden=true;
+  }else{
+    dailyList.hidden=false;
+    dailyList.innerHTML=dates.slice().reverse().map(dateKey=>{
+      const data=getStatsForDate(dateKey);
+      return `<article class="stats-day-row">
+        <div>
+          <div class="stats-day-name">${formatTanggal(dateKey)}</div>
+          <div class="stats-day-meta">${data.done.length} terlaksana · ${data.missed.length} belum/tidak · ${data.list.length} total aktivitas</div>
+          <div class="stats-day-progress"><span class="stats-day-percent">${data.donePct}%</span><div class="progress-track"><span style="width:${data.donePct}%;background:#40b879"></span></div></div>
+        </div>
+        <div class="stats-day-actions"><button type="button" class="stats-day-button" data-stats-detail="${dateKey}">Detail →</button></div>
+      </article>`;
+    }).join('');
+    dailyList.querySelectorAll('[data-stats-detail]').forEach(button=>button.addEventListener('click',()=>renderStatsDayDetail(button.dataset.statsDetail)));
+  }
 }
+document.getElementById('statsBackButton').addEventListener('click',()=>showPage('statsPage'));
 document.querySelectorAll('[data-stats-range]').forEach(b=>b.addEventListener('click',()=>{
   statsRange=b.dataset.statsRange;
+  selectedStatsDate=null;
   document.querySelectorAll('[data-stats-range]').forEach(x=>x.classList.toggle('active',x===b));
   renderStatistics();
 }));
-
 
 /* =========================================================
    STATE
 ========================================================= */
 
 let activities = [];
+// Penanda penghapusan manual agar aktivitas rutin pada tanggal tersebut tidak dibuat ulang.
+const deletedRoutineIds = new Set();
 let currentFilter = 'all';
 
 // today = mengikuti tanggal hari ini
@@ -1231,8 +1311,20 @@ async function buatAktivitasRutinUntukHariIni() {
     Array.isArray(template.hariPenetapan) && template.hariPenetapan.includes(hari)
   );
 
+  // Baca penanda hapus dari Firebase supaya penghapusan tetap berlaku lintas perangkat/reload.
+  let deletedData = {};
+  try {
+    const deletedSnapshot = await get(ref(db, 'deletedRoutineActivities'));
+    deletedData = deletedSnapshot.val() || {};
+    Object.keys(deletedData).forEach(id => deletedRoutineIds.add(id));
+  } catch (error) {
+    console.error('Gagal memeriksa daftar aktivitas rutin yang dihapus:', error);
+    return; // Jangan membuat ulang aktivitas jika status penghapusan belum bisa dipastikan.
+  }
+
   for (const template of templatesHariIni) {
     const generatedId = `routine_${template.id}_${tanggal}`;
+    if (deletedRoutineIds.has(generatedId) || deletedData[generatedId]) continue;
     const alreadyExists = activities.some(item => item.id === generatedId);
     if (alreadyExists) continue;
 
@@ -1891,15 +1983,26 @@ function tambahItem() {
    HAPUS AKTIVITAS
 ========================================================= */
 
-function hapusItem(id) {
+async function hapusItem(id) {
   const item = activities.find(a => a.id === id);
   if (!item) return;
 
   if (!confirm(`Hapus aktivitas "${item.nama}"?`)) return;
 
-  remove(ref(db, 'activities/' + id)).catch(err => {
+  try {
+    // Simpan tombstone lebih dahulu agar listener tidak membuat ulang aktivitas otomatis.
+    if (item.aktivitasRutin || String(id).startsWith('routine_')) {
+      deletedRoutineIds.add(id);
+      await set(ref(db, 'deletedRoutineActivities/' + id), true);
+    }
+    await remove(ref(db, 'activities/' + id));
+    // Penghapusan kedua mengatasi kemungkinan penulisan rutin yang sedang berjalan bersamaan.
+    if (item.aktivitasRutin || String(id).startsWith('routine_')) {
+      await remove(ref(db, 'activities/' + id));
+    }
+  } catch (err) {
     alert('Gagal menghapus: ' + err.message);
-  });
+  }
 }
 
 /* =========================================================
