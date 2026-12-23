@@ -695,6 +695,7 @@ header{position:relative;padding-top:8px}.app-toolbar{position:absolute;top:0;ri
 .red-day-wrap{display:flex;justify-content:flex-end;margin:18px 2px 4px}.red-day-details{width:min(100%,560px);color:rgba(255,255,255,.85);font-size:.78rem}.red-day-details summary{width:max-content;margin-left:auto;cursor:pointer;list-style:none;padding:5px 9px;border:1px solid rgba(255,255,255,.25);border-radius:20px;background:rgba(255,255,255,.09);font-size:.72rem;opacity:.8}.red-day-details summary::-webkit-details-marker{display:none}.red-day-form{margin-top:9px;padding:14px;background:rgba(255,255,255,.96);border-radius:12px;color:#555;display:grid;gap:7px}.red-day-form p{font-size:.8rem;color:#888;margin-bottom:3px}.red-day-form label{font-weight:700;font-size:.78rem}.red-day-form textarea{width:100%;resize:vertical;border:1px solid #ddd;border-radius:8px;padding:9px;font:inherit}.red-day-save{justify-self:end;border:0;border-radius:8px;padding:8px 12px;background:#e76f78;color:#fff;font-weight:700;cursor:pointer}.red-day-entry{margin-top:8px;padding:10px;background:rgba(255,255,255,.94);border-radius:9px;color:#555}.red-day-entry strong{color:#b84b55}.red-day-entry p{margin-top:4px;white-space:pre-wrap}
 @media(max-width:600px){.note-entry-form{grid-template-columns:1fr 1fr}.note-entry-form input{grid-column:1/-1}.note-entry-form button{grid-column:1/-1}.note-header-form{grid-template-columns:1fr}.note-header-form button{width:100%}}
 
+.stats-red-day-badge{display:inline-flex;align-items:center;margin:4px 0 2px;padding:3px 8px;border:1px solid #f0b8bd;border-radius:999px;background:#fff1f2;color:#b84b55;font-size:11px;font-weight:750;cursor:pointer}.stats-red-day-detail{margin-top:18px;border:1px solid #f0c2c6;border-radius:13px;background:linear-gradient(135deg,#fff7f7,#fff);overflow:hidden}.stats-red-day-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 15px;background:#fff0f1;color:#b84b55;font-size:12px;font-weight:800;letter-spacing:.06em}.stats-red-day-heading span:last-child{font-weight:600;letter-spacing:0}.stats-red-day-content{padding:14px 16px}.stats-red-day-actions{display:flex;align-items:center;gap:8px}.stats-red-day-edit-btn{border:1px solid #e7aeb4;border-radius:8px;background:#fff;color:#a74750;padding:6px 10px;font-size:11px;font-weight:750;cursor:pointer}.stats-red-day-edit-form{display:grid;gap:8px;margin-top:12px;padding:12px;border:1px solid #f0c2c6;border-radius:10px;background:#fff}.stats-red-day-edit-form label{font-size:12px;font-weight:750;color:#9e424b}.stats-red-day-edit-form textarea{width:100%;resize:vertical;border:1px solid #e4d2d4;border-radius:8px;padding:9px;font:inherit;font-size:13px}.stats-red-day-edit-actions{display:flex;justify-content:flex-end;gap:8px}.stats-red-day-edit-actions button{border:0;border-radius:8px;padding:7px 11px;font-weight:700;cursor:pointer}.stats-red-day-cancel{background:#eee;color:#555}.stats-red-day-update{background:#d96b75;color:#fff}.stats-red-day-content h4{margin:8px 0 4px;color:#9e424b;font-size:13px}.stats-red-day-content p{margin:0 0 12px;white-space:pre-wrap;line-height:1.55;color:#4f4f4f}.red-day-form input[type=date]{width:100%;border:1px solid #ddd;border-radius:8px;padding:9px;font:inherit}
 </style>
 </head>
 
@@ -915,13 +916,15 @@ header{position:relative;padding-top:8px}.app-toolbar{position:absolute;top:0;ri
       <summary>＋ Tandai Red Day</summary>
       <form id="redDayForm" class="red-day-form">
         <p>Catat hari yang terasa berat tanpa menghakimi diri sendiri.</p>
+        <label for="redDayDate">Tanggal Red Day</label>
+        <input type="date" id="redDayDate" required>
         <label for="redDayWhy">Why — Apa alasannya?</label>
         <textarea id="redDayWhy" rows="2" maxlength="1000" placeholder="Tuliskan alasan atau hal yang terjadi..."></textarea>
         <label for="redDaySolution">Solution — Apa langkah kecil berikutnya?</label>
         <textarea id="redDaySolution" rows="2" maxlength="1000" placeholder="Tuliskan solusi atau rencana perbaikan..."></textarea>
         <button type="submit" class="red-day-save">Simpan Red Day</button>
       </form>
-      <div id="redDayHistory"></div>
+      <div id="redDayHistory" hidden></div>
     </details>
   </div>
   </main>
@@ -995,6 +998,14 @@ header{position:relative;padding-top:8px}.app-toolbar{position:absolute;top:0;ri
       </div>
       <div class="stats-detail-section"><h4>✔️ Aktivitas Terlaksana</h4><div id="statsDayDoneList"></div></div>
       <div class="stats-detail-section"><h4>⚠️ Aktivitas Tidak / Belum Terlaksana</h4><div id="statsDayMissedList"></div></div>
+      <section id="statsRedDayDetail" class="stats-red-day-detail" hidden>
+        <div class="stats-red-day-heading"><span>🔴 RED DAY</span><div class="stats-red-day-actions"><span id="statsRedDayDate"></span><button type="button" id="statsRedDayEditButton" class="stats-red-day-edit-btn" aria-label="Edit Red Day">⚙ Pengaturan</button></div></div>
+        <div class="stats-red-day-content">
+          <h4>Why — Alasan</h4><p id="statsRedDayWhy"></p>
+          <h4>Solution — Solusi</h4><p id="statsRedDaySolution"></p>
+          <div id="statsRedDayEditArea" hidden></div>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -1163,8 +1174,46 @@ function renderStatsDayDetail(dateKey){
     </div>`).join(''):`<div class="empty">${emptyText}</div>`;
   document.getElementById('statsDayDoneList').innerHTML=renderRows(data.done,'Belum ada aktivitas yang terlaksana.',true);
   document.getElementById('statsDayMissedList').innerHTML=renderRows(data.missed,'Tidak ada aktivitas yang tertinggal. Mantap! 🎉',false);
+  const redDay=redDays.find(day=>day.date===dateKey);
+  const redPanel=document.getElementById('statsRedDayDetail');
+  redPanel.hidden=!redDay;
+  if(redDay){
+    document.getElementById('statsRedDayDate').textContent=formatTanggal(dateKey);
+    document.getElementById('statsRedDayWhy').textContent=redDay.why||'Tidak ada alasan yang ditulis.';
+    document.getElementById('statsRedDaySolution').textContent=redDay.solution||'Tidak ada solusi yang ditulis.';
+    document.getElementById('statsRedDayEditArea').hidden=true;
+    document.getElementById('statsRedDayEditArea').innerHTML='';
+    document.getElementById('statsRedDayEditButton').onclick=()=>showRedDayEditForm(redDay);
+  }
   showPage('statsDetailPage');
 }
+function showRedDayEditForm(day){
+  const area=document.getElementById('statsRedDayEditArea');
+  area.hidden=false;
+  area.innerHTML=`<form id="statsRedDayEditForm" class="stats-red-day-edit-form">
+    <label for="statsRedDayEditWhy">Why — Apa alasannya?</label>
+    <textarea id="statsRedDayEditWhy" rows="3" maxlength="1000">${escapeHtml(day.why||'')}</textarea>
+    <label for="statsRedDayEditSolution">Solution — Apa solusinya?</label>
+    <textarea id="statsRedDayEditSolution" rows="3" maxlength="1000">${escapeHtml(day.solution||'')}</textarea>
+    <div class="stats-red-day-edit-actions"><button type="button" class="stats-red-day-cancel" id="statsRedDayEditCancel">Batal</button><button type="submit" class="stats-red-day-update">Simpan Perubahan</button></div>
+  </form>`;
+  document.getElementById('statsRedDayEditCancel').onclick=()=>{area.hidden=true;area.innerHTML='';};
+  document.getElementById('statsRedDayEditForm').onsubmit=async e=>{
+    e.preventDefault();
+    const why=document.getElementById('statsRedDayEditWhy').value.trim();
+    const solution=document.getElementById('statsRedDayEditSolution').value.trim();
+    if(!why&&!solution){alert('Isi minimal salah satu kolom Why atau Solution.');return;}
+    if(!firebaseReady){alert('Masih menghubungkan ke server, mohon tunggu...');return;}
+    try{
+      await update(ref(db,'redDays/'+day.id),{why,solution,updatedAt:Date.now()});
+      day.why=why;day.solution=solution;
+      document.getElementById('statsRedDayWhy').textContent=why||'Tidak ada alasan yang ditulis.';
+      document.getElementById('statsRedDaySolution').textContent=solution||'Tidak ada solusi yang ditulis.';
+      area.hidden=true;area.innerHTML='';
+    }catch(error){alert('Perubahan Red Day gagal disimpan: '+error.message);}
+  };
+}
+
 function renderStatistics(){
   const dates=getStatsRangeDates();
   const startKey=dates[0], endKey=dates[dates.length-1];
@@ -1190,6 +1239,7 @@ function renderStatistics(){
       return `<article class="stats-day-row">
         <div>
           <div class="stats-day-name">${formatTanggal(dateKey)}</div>
+          ${redDays.some(day=>day.date===dateKey)?`<button type="button" class="stats-red-day-badge" data-red-day-open="${dateKey}" aria-label="Lihat catatan Red Day tanggal ${dateKey}">🔴 Red Day</button>`:''}
           <div class="stats-day-meta">${data.done.length} terlaksana · ${data.missed.length} belum/tidak · ${data.list.length} total aktivitas</div>
           <div class="stats-day-progress"><span class="stats-day-percent">${data.donePct}%</span><div class="progress-track"><span style="width:${data.donePct}%;background:#40b879"></span></div></div>
         </div>
@@ -1197,6 +1247,7 @@ function renderStatistics(){
       </article>`;
     }).join('');
     dailyList.querySelectorAll('[data-stats-detail]').forEach(button=>button.addEventListener('click',()=>renderStatsDayDetail(button.dataset.statsDetail)));
+    dailyList.querySelectorAll('[data-red-day-open]').forEach(button=>button.addEventListener('click',()=>renderStatsDayDetail(button.dataset.redDayOpen)));
   }
 }
 document.getElementById('statsBackButton').addEventListener('click',()=>showPage('statsPage'));
@@ -1765,6 +1816,7 @@ onSnapshot(collection(firestore,'notesImages'),snapshot=>{
 const redDayForm=document.getElementById('redDayForm');
 const redDayWhy=document.getElementById('redDayWhy');
 const redDaySolution=document.getElementById('redDaySolution');
+const redDayDate=document.getElementById('redDayDate');
 const redDayHistory=document.getElementById('redDayHistory');
 const redDayDetails=document.getElementById('redDayDetails');
 let redDays=[];
@@ -1776,19 +1828,19 @@ function renderRedDays(){
 }
 onValue(ref(db,'redDays'),snapshot=>{
   const data=snapshot.val()||{};
-  redDays=Object.keys(data).map(id=>({id,...data[id]})); renderRedDays();
+  redDays=Object.keys(data).map(id=>({id,...data[id]})); renderRedDays(); if(document.getElementById('statsPage').classList.contains('active')) renderStatistics();
 },error=>console.error('Gagal memuat Red Day:',error));
 redDayForm.addEventListener('submit',async e=>{
   e.preventDefault();
   if(!firebaseReady){alert('Masih menghubungkan ke server, mohon tunggu...');return;}
-  const date=localDateKey(new Date()),why=redDayWhy.value.trim(),solution=redDaySolution.value.trim();
+  const date=redDayDate.value||localDateKey(new Date()),why=redDayWhy.value.trim(),solution=redDaySolution.value.trim();
   if(!why&&!solution){alert('Isi minimal salah satu kolom Why atau Solution.');return;}
   try{
     const existing=redDays.find(day=>day.date===date);
     const payload={date,why,solution,updatedAt:Date.now(),createdAt:existing?.createdAt||Date.now()};
     if(existing) await update(ref(db,'redDays/'+existing.id),payload);
     else {const r=push(ref(db,'redDays'));await set(r,payload);}
-    redDayForm.reset();redDayDetails.open=false;
+    redDayForm.reset();redDayDate.value=localDateKey(new Date());redDayDetails.open=false;
   }catch(error){alert('Red Day gagal disimpan: '+error.message);}
 });
 /* =========================================================
