@@ -690,8 +690,15 @@ header{position:relative;padding-top:8px}.app-toolbar{position:absolute;top:0;ri
 @media(max-width:800px){.stats-summary{grid-template-columns:1fr 1fr}.stats-total{grid-column:1/-1}.guides-grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.toolbar-caption{display:none}header h1{padding:0 45px;font-size:1.55rem}.page-heading{padding:18px}.page-heading h2{font-size:1.35rem}.guides-grid,.stats-summary,.category-breakdown{grid-template-columns:1fr}.stats-total{grid-column:auto}.guide-toolbar{width:100%;justify-content:space-between}.stats-detail-heading{flex-direction:column}.stats-missed-item{align-items:flex-start}}
 
 
-/* Notes: header, notes, dan target */
-.notes-header-tools{margin-bottom:12px}.note-header-form{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}.note-header-form input,.note-entry-form select{min-width:0;padding:10px;border:1.5px solid #e1e2ee;border-radius:8px;background:#fbfbff;font:inherit}.note-header-form button{border:0;border-radius:8px;padding:9px 13px;background:#eeeaff;color:#5b4bb7;font-weight:750;cursor:pointer}.note-entry-form{grid-template-columns:1.1fr .8fr 2fr auto}.note-group{margin:14px 0 18px}.note-group-heading{font-size:1rem;color:#514b86;padding:10px 12px;background:#f0efff;border-radius:9px;margin-bottom:9px}.note-item.is-target{border-left-color:#f0a33a}.note-item.is-checked{opacity:.72;background:#f0fbf3;border-left-color:#40b879}.note-target-check{display:flex;align-items:center;gap:7px;font-size:.82rem;color:#32865a;margin-top:7px}.note-target-check input{width:16px;height:16px;accent-color:#40b879}
+/* Notes: setiap header menjadi wadah bagi isi catatannya */
+.notes-header-tools{margin-bottom:12px}.note-header-form{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}.note-header-form input,.note-entry-form select{min-width:0;padding:10px;border:1.5px solid #e1e2ee;border-radius:8px;background:#fbfbff;font:inherit}.note-header-form button{border:0;border-radius:8px;padding:9px 13px;background:#eeeaff;color:#5b4bb7;font-weight:750;cursor:pointer}.note-entry-form{grid-template-columns:1.1fr .8fr 2fr auto}
+.note-group{margin:18px 0 22px;border:1px solid #e2e0f3;border-radius:13px;background:#fbfaff;overflow:hidden;box-shadow:0 4px 13px rgba(55,45,110,.055)}
+.note-group-heading{display:flex;align-items:center;gap:9px;font-size:1rem;font-weight:800;color:#fff;padding:13px 16px;margin:0;background:linear-gradient(110deg,#6255b7,#887bd5);border-bottom:1px solid #d8d3f5;letter-spacing:.01em}
+.note-group-content{padding:13px 14px 5px;background:#fbfaff;min-height:48px}
+.note-group-content .note-item{background:#fff;border:1px solid #e9e8f2;border-left:4px solid #8b7fe0;box-shadow:0 2px 7px rgba(30,30,70,.045);margin-bottom:9px}
+.note-group-content .note-item:last-child{margin-bottom:9px}
+.note-item.is-target{border-left-color:#f0a33a}.note-item.is-checked{opacity:.78;background:#f0fbf3;border-left-color:#40b879}.note-target-check{display:flex;align-items:center;gap:7px;font-size:.82rem;color:#32865a;margin-top:7px}.note-target-check input{width:16px;height:16px;accent-color:#40b879}
+@media(max-width:600px){.note-group{margin:14px 0 18px;border-radius:11px}.note-group-heading{padding:11px 13px;font-size:.94rem}.note-group-content{padding:10px 9px 2px}.note-group-content .note-item{padding:10px;gap:7px}.note-group-content .note-actions{gap:4px}.note-group-content .note-actions button{padding:6px 7px;font-size:.72rem}}
 .red-day-wrap{display:flex;justify-content:flex-end;margin:18px 2px 4px}.red-day-details{width:min(100%,560px);color:rgba(255,255,255,.85);font-size:.78rem}.red-day-details summary{width:max-content;margin-left:auto;cursor:pointer;list-style:none;padding:5px 9px;border:1px solid rgba(255,255,255,.25);border-radius:20px;background:rgba(255,255,255,.09);font-size:.72rem;opacity:.8}.red-day-details summary::-webkit-details-marker{display:none}.red-day-form{margin-top:9px;padding:14px;background:rgba(255,255,255,.96);border-radius:12px;color:#555;display:grid;gap:7px}.red-day-form p{font-size:.8rem;color:#888;margin-bottom:3px}.red-day-form label{font-weight:700;font-size:.78rem}.red-day-form textarea{width:100%;resize:vertical;border:1px solid #ddd;border-radius:8px;padding:9px;font:inherit}.red-day-save{justify-self:end;border:0;border-radius:8px;padding:8px 12px;background:#e76f78;color:#fff;font-weight:700;cursor:pointer}.red-day-entry{margin-top:8px;padding:10px;background:rgba(255,255,255,.94);border-radius:9px;color:#555}.red-day-entry strong{color:#b84b55}.red-day-entry p{margin-top:4px;white-space:pre-wrap}
 @media(max-width:600px){.note-entry-form{grid-template-columns:1fr 1fr}.note-entry-form input{grid-column:1/-1}.note-entry-form button{grid-column:1/-1}.note-header-form{grid-template-columns:1fr}.note-header-form button{width:100%}}
 
@@ -1690,6 +1697,7 @@ function renderNotes() {
     if (!groupNotes.length) return;
     rendered.push(`<section class="note-group">
       <h3 class="note-group-heading">▤ ${escapeHtml(group.title)}</h3>
+      <div class="note-group-content">
       ${groupNotes.map(note=>{
         const isTarget=note.type==='target', checked=Boolean(note.completed);
         const images=isTarget?[]:getImagesForNote(note.id);
@@ -1709,6 +1717,7 @@ function renderNotes() {
           </div>
         </div>`;
       }).join('')}
+      </div>
     </section>`);
   });
   notesList.innerHTML=rendered.join('')||'<div class="empty">Belum ada isi pada header ini.</div>';
